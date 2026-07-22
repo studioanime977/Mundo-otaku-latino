@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <!-- Monetag Ads -->
@@ -8,20 +8,33 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hotarubi no Mori e | Mundo Otaku Latino</title>
+  <title>Ver Hotarubi no Mori e Online | Hotarubi no Mori e Completo Español Latino | Mundo Otaku Latino</title>
   <meta name="description" content="Ver Hotarubi no Mori e - pelicula completa en espanol latino en Mundo Otaku Latino.">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://mundootakulatino.vercel.app/public/anime/hotarubi-no-mori-e/hotarubi-no-mori-e.html">
+  <meta name="author" content="Mundo Otaku Latino">
+
+  <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Mundo Otaku Latino">
-  <meta property="og:title" content="Hotarubi no Mori e | Mundo Otaku Latino">
-  <meta property="og:description" content="Ver Hotarubi no Mori e - pelicula completa en espanol latino.">
+  <meta property="og:title" content="Ver Hotarubi no Mori e Online | Hotarubi no Mori e Completo Español Latino">
+  <meta property="og:description" content="Ver Hotarubi no Mori e - pelicula completa en espanol latino en Mundo Otaku Latino.">
+  <meta property="og:image" content="https://mundootakulatino.vercel.app/img/Hotarubi no Mori e.webp">
   <meta property="og:url" content="https://mundootakulatino.vercel.app/public/anime/hotarubi-no-mori-e/hotarubi-no-mori-e.html">
-  <meta property="og:image" content="https://mundootakulatino.vercel.app/img/Hotarubi%20no%20Mori%20e.webp">
+  <meta property="og:site_name" content="Mundo Otaku Latino">
+  <meta property="og:locale" content="es_MX">
+
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Hotarubi no Mori e | Mundo Otaku Latino">
-  <meta name="twitter:description" content="Ver Hotarubi no Mori e - pelicula completa en espanol latino.">
+  <meta name="twitter:title" content="Ver Hotarubi no Mori e Online | Hotarubi no Mori e Completo">
+  <meta name="twitter:description" content="Ver Hotarubi no Mori e - pelicula completa en espanol latino en Mundo Otaku Latino.">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TVSeries","name":"Hotarubi no Mori e","description":"Ver Hotarubi no Mori e completo en español latino.","image":"https://mundootakulatino.vercel.app/img/Hotarubi no Mori e.webp","url":"https://mundootakulatino.vercel.app/public/anime/hotarubi-no-mori-e/hotarubi-no-mori-e.html","inLanguage":"es","publisher":{"@type":"Organization","name":"Mundo Otaku Latino","url":"https://mundootakulatino.vercel.app"}}
+  </script>
+
+  <!-- Favicon -->
   <link rel="icon" type="image/png" href="../../../ico/logo.png">
+  <link rel="apple-touch-icon" href="../../../ico/logo.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,7 +74,7 @@
       </a>
       <div class="navbar__nav" id="nav-menu">
         <a href="../../index.html" class="navbar__link">Inicio</a>
-        <a href="../../html/catalogo.html" class="navbar__link">Catalogo</a>
+        <a href="../../html/catalogo.html" class="navbar__link">Catálogo</a>
         <a href="../../html/ver-anime-espanol-latino.html" class="navbar__link">Anime Latino</a>
         <a href="https://exe.io/ANIMETV" target="_blank" rel="noopener" class="navbar__link">APK</a>
       </div>
@@ -69,7 +82,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="text" placeholder="Buscar anime..." id="search-input">
       </div>
-      <button class="navbar__menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+      <button class="navbar__menu-btn" id="menu-btn" aria-label="Menú">☰</button>
     </div>
   </nav>
 
@@ -83,9 +96,9 @@
         <span class="tag">Drama</span>
       </div>
       <div class="series-hero__actions">
-        <a class="btn btn--primary" href="#">▶ Comenzar a ver</a>
+        <a class="btn btn--primary" href="hotarubi-no-mori-e-pelicula.html?ep=1">▶ Comenzar a ver Sp1 E1</a>
         <a class="btn btn--secondary" href="#episodios">Ver episodios</a>
-        <a class="btn btn--ghost" id="download-link" href="#">Descargar</a>
+        <a class="btn btn--ghost" id="download-link" href="descargar-hotarubi-no-mori-e.html" target="_blank" rel="noopener">⬇ Descargar Temporada p1</a>
       </div>
     </div>
   </section>
@@ -94,7 +107,10 @@
   <main class="container" style="position:relative;z-index:1;padding-top:var(--space-xl);padding-bottom:var(--space-3xl);">
     <div class="season-selector">
       <label for="season">Temporada</label>
-      <select id="season"></select>
+      <select id="season">
+        <option value="movie">Película</option>
+        <option value="p1">Sp1</option>
+      </select>
     </div>
     <section id="episodios" aria-label="Lista de episodios">
       <div class="episodes-grid" id="episodes-grid"></div>
@@ -107,7 +123,7 @@
       <div class="footer__grid">
         <div>
           <div class="footer__brand">Mundo Otaku Latino</div>
-          <p class="footer__desc">Tu plataforma favorita para ver anime en espanol latino. Serie completa, peliculas y OVAs en HD.</p>
+          <p class="footer__desc">Tu plataforma favorita para ver anime en español latino. Serie completa, películas y OVAs en HD.</p>
           <div class="footer__socials" style="margin-top:var(--space-md);">
             <a class="footer__social" href="https://t.me/Mundoootakulatino" target="_blank" rel="noopener" title="Telegram"><img src="../../ico/telegram.webp" alt="Telegram"></a>
             <a class="footer__social" href="https://www.facebook.com/STUDIOOTAKU01" target="_blank" rel="noopener" title="Facebook"><img src="../../ico/facebook.webp" alt="Facebook"></a>
@@ -116,12 +132,12 @@
           </div>
         </div>
         <div>
-          <h4 class="footer__heading">Navegacion</h4>
+          <h4 class="footer__heading">Navegación</h4>
           <div class="footer__links">
             <a href="../../index.html" class="footer__link">Inicio</a>
-            <a href="../../html/catalogo.html" class="footer__link">Catalogo</a>
-            <a href="../../html/ver-anime-espanol-latino.html" class="footer__link">Anime en Espanol Latino</a>
-            <a href="https://exe.io/ANIMETV" target="_blank" rel="noopener" class="footer__link">Aplicacion APK</a>
+            <a href="../../html/catalogo.html" class="footer__link">Catálogo</a>
+            <a href="../../html/ver-anime-espanol-latino.html" class="footer__link">Anime en Español Latino</a>
+            <a href="https://exe.io/ANIMETV" target="_blank" rel="noopener" class="footer__link">Aplicación APK</a>
           </div>
         </div>
         <div>
@@ -155,7 +171,9 @@
   <script>
     // Navbar scroll
     const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.pageYOffset > 50); });
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.pageYOffset > 50);
+    });
 
     // Mobile menu
     const menuBtn = document.getElementById('menu-btn');
@@ -163,62 +181,65 @@
     if (menuBtn && navMenu) {
       menuBtn.addEventListener('click', () => {
         navMenu.classList.toggle('active');
-        menuBtn.textContent = navMenu.classList.contains('active') ? 'âœ•' : '☰';
+        menuBtn.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
       });
     }
 
     // Search
     document.getElementById('search-input')?.addEventListener('keydown', e => {
       if (e.key === 'Enter' && e.target.value.trim()) {
-        window.location.href = ../../html/catalogo.html?q=;
+        window.location.href = `../../html/catalogo.html?q=${encodeURIComponent(e.target.value.trim())}`;
       }
     });
 
     // Seasons data
-    const seasons = { 'p1': { count: 1, url: 'hotarubi-no-mori-e-pelicula.html', thumb: '../../../img/Hotarubi no Mori e.jpg', dl: 'descargar-hotarubi-no-mori-e.html' } };
+    const seasons = {
+      'movie': { count: 1, url: '#', thumb: '../../../img/Hotarubi no Mori e.webp', dl: '#' },
+      'p1': { count: 1, url: 'hotarubi-no-mori-e-pelicula.html', thumb: '../../../img/Hotarubi no Mori e.jpg', dl: 'descargar-hotarubi-no-mori-e.html' }
+    };
 
-    // Populate season select
+    // Populate season select (backup for dynamic)
     const select = document.getElementById('season');
-    const keys = Object.keys(seasons);
-    keys.forEach(k => {
-      const s = seasons[k];
-      const opt = document.createElement('option');
-      opt.value = k;
-      opt.textContent = k.length <= 2 ? Temporada  : k.charAt(0).toUpperCase() + k.slice(1);
-      select.appendChild(opt);
-    });
+    if (select && select.options.length === 0) {
+      Object.keys(seasons).forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = k === 'movie' ? 'Película' : `Temporada ${k}`;
+        select.appendChild(opt);
+      });
+    }
 
     // Episode renderer
     const grid = document.getElementById('episodes-grid');
-    const dl = document.getElementById('download-link');
 
     function renderSeason(key) {
       const s = seasons[key];
       if (!s || !grid) return;
       grid.innerHTML = Array.from({ length: s.count }, (_, i) => {
         const ep = i + 1;
-        const isMovie = s.count === 1;
-        const label = isMovie ? 'Pelicula' : (key.length <= 2 ? TE : ${key} Ep );
-        const href = isMovie ? s.url : ${s.url}?ep=;
-        return <div class="ep-card">
-          <div class="ep-card__thumb"><img src="" alt="" loading="lazy"></div>
+        const label = key === 'movie' ? `Película ${ep}` : `S${key}E${ep}`;
+        const href = key === 'movie' ? `${s.url}` : `${s.url}?ep=${ep}`;
+        return `<div class="ep-card">
+          <div class="ep-card__thumb"><img src="${s.thumb}" alt="${label}" loading="lazy"></div>
           <div class="ep-card__info">
-            <div class="ep-card__title"></div>
+            <div class="ep-card__title">${label}</div>
             <div class="ep-card__meta">23m · Latino</div>
           </div>
-          <a class="ep-card__link" href=""></a>
-        </div>;
+          <a class="ep-card__link" href="${href}"></a>
+        </div>`;
       }).join('');
+      const dl = document.getElementById('download-link');
       if (dl && s.dl && s.dl !== '#') {
         dl.href = s.dl;
-        dl.textContent = s.count === 1 ? 'Descargar Pelicula' : Descargar Temporada ;
+        dl.textContent = key === 'movie' ? '⬇ Descargar Película' : `⬇ Descargar Temporada ${key}`;
+        dl.style.display = '';
       } else if (dl) {
         dl.style.display = 'none';
       }
     }
 
     select?.addEventListener('change', e => renderSeason(e.target.value));
-    renderSeason(keys[0]);
+    renderSeason('p1');
   </script>
   <script src="../../assets/js/ads.js" defer></script>
 </body>
