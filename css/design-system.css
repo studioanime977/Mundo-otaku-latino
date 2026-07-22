@@ -2535,3 +2535,177 @@ section[aria-label="Enlaces de descarga"] > div:first-child {
     min-height: 220px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   NETFLIX-STYLE EPISODE NAVIGATION
+   ═══════════════════════════════════════════════════════════════ */
+.netflix-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-lg) 0;
+  margin-top: var(--space-lg);
+  border-top: 1px solid rgba(255, 92, 173, 0.15);
+}
+
+.netflix-nav__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-glass);
+  border: 1px solid rgba(255, 92, 173, 0.2);
+  border-radius: 12px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  min-width: 0;
+  max-width: 48%;
+  backdrop-filter: blur(10px);
+}
+
+.netflix-nav__btn:hover {
+  background: rgba(255, 92, 173, 0.15);
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 92, 173, 0.2);
+}
+
+.netflix-nav__btn:active {
+  transform: translateY(0);
+}
+
+.netflix-nav__btn--prev {
+  flex-direction: row;
+}
+
+.netflix-nav__btn--next {
+  flex-direction: row-reverse;
+  text-align: right;
+  margin-left: auto;
+}
+
+.netflix-nav__arrow {
+  font-size: 1.4rem;
+  color: var(--accent-primary);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.netflix-nav__btn:hover .netflix-nav__arrow {
+  transform: translateX(4px);
+}
+
+.netflix-nav__btn--prev:hover .netflix-nav__arrow {
+  transform: translateX(-4px);
+}
+
+.netflix-nav__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.netflix-nav__label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.netflix-nav__title {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.netflix-nav__disabled {
+  opacity: 0.3;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DOWNLOAD BUTTON — INSIDE PLAYER
+   ═══════════════════════════════════════════════════════════════ */
+.player-download-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: linear-gradient(135deg, rgba(255, 92, 173, 0.08), rgba(139, 92, 246, 0.08));
+  border: 1px solid rgba(255, 92, 173, 0.15);
+  border-radius: 12px;
+  margin-top: var(--space-md);
+  backdrop-filter: blur(10px);
+}
+
+.player-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--accent-gradient);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(255, 92, 173, 0.3);
+}
+
+.player-download-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(255, 92, 173, 0.4);
+}
+
+.player-download-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.player-download-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.player-download-info {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.player-download-info strong {
+  color: var(--accent-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EPISODE NAV RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .netflix-nav {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .netflix-nav__btn {
+    max-width: 100%;
+    width: 100%;
+  }
+  .player-download-bar {
+    flex-direction: column;
+    text-align: center;
+  }
+}
