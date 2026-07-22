@@ -1,6 +1,6 @@
 /**
- * PLAYER ENHANCEMENTS v1.0
- * Netflix-style navigation + Direct download button
+ * PLAYER ENHANCEMENTS v1.1
+ * Netflix-style navigation + Direct download button (via exe.io)
  * Hooks into existing: episodes[], currentEpisode, loadEpisode(), server-selector.js
  */
 (() => {
@@ -9,6 +9,14 @@
     arrowRight: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>`,
     download: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>`,
   };
+
+  // exe.io API — same as download pages
+  const EXE_API = 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=';
+
+  function wrapWithExeIo(url) {
+    if (!url || url === '#' || url === 'about:blank') return null;
+    return EXE_API + encodeURIComponent(url);
+  }
 
   // Wait for DOM
   if (document.readyState === 'loading') {
@@ -193,10 +201,18 @@
       }
 
       if (url) {
-        dlBtn.href = url;
-        dlBtn.style.display = '';
-        dlInfo.style.display = 'none';
-        currentServerUrl = url;
+        // Wrap with exe.io for monetization (same as download pages)
+        const exeUrl = wrapWithExeIo(url);
+        if (exeUrl) {
+          dlBtn.href = exeUrl;
+          dlBtn.style.display = '';
+          dlInfo.style.display = 'none';
+          currentServerUrl = url;
+        } else {
+          dlBtn.style.display = 'none';
+          dlInfo.style.display = '';
+          dlInfo.textContent = `Episodio ${currentEpisode.num} no disponible en ${serverType}`;
+        }
       } else {
         dlBtn.style.display = 'none';
         dlInfo.style.display = '';
