@@ -15,7 +15,8 @@
 
   function wrapWithExeIo(url) {
     if (!url || url === '#' || url === 'about:blank') return null;
-    return EXE_API + encodeURIComponent(url);
+    // Pass raw URL like download pages do (no encoding)
+    return EXE_API + url;
   }
 
   // Wait for DOM
@@ -33,6 +34,16 @@
 
     const frameWrap = document.querySelector('.player-frame-wrap');
     if (!frameWrap) return;
+
+    // ── HIDE MEGA SERVER (prevent link theft) ──────────────
+    document.querySelectorAll('.server-card').forEach(card => {
+      const label = (card.getAttribute('aria-label') || '').toLowerCase();
+      const img = card.querySelector('img');
+      const imgSrc = img ? img.src.toLowerCase() : '';
+      if (label.includes('mega') || imgSrc.includes('mega')) {
+        card.style.display = 'none';
+      }
+    });
 
     // State
     let currentEpIndex = 0;
