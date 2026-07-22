@@ -111,6 +111,7 @@ body {
   line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
+  padding-top: var(--header-height);
 }
 
 img, video {
@@ -1217,7 +1218,6 @@ ul, ol {
   overflow: hidden;
   background-size: cover;
   background-position: center top;
-  margin-top: var(--header-height);
 }
 
 .series-hero::before {

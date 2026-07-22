@@ -28,6 +28,7 @@
 
   <!-- SOLO carousel mobile-nav + loading — TODO lo demás viene del design system -->
   <style>
+    body{padding-top:0}
     .hero-carousel{position:relative;width:100%;height:100vh;min-height:600px;max-height:900px;overflow:hidden;background:var(--bg-primary)}
     .hero-carousel__slides{position:absolute;inset:0}
     .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out);transform:scale(1.05);pointer-events:none}
@@ -75,7 +76,7 @@
     .cta-banner::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg at 50% 50%,rgba(255,92,173,.1),rgba(139,92,246,.08),rgba(59,130,246,.06),rgba(255,92,173,.1));animation:spin 20s linear infinite;pointer-events:none}
     .cta-banner>*{position:relative;z-index:1}
     @keyframes spin{to{transform:rotate(360deg)}}
-    @media(max-width:768px){.navbar__nav{display:none!important}.navbar__search{display:none}.navbar__menu-btn{display:flex}.mobile-nav{display:block}.hero-carousel{max-height:80vh;min-height:500px}.hero-controls{bottom:calc(var(--space-3xl) + 60px);right:var(--space-md)}body{padding-bottom:70px}.hero-slide__content{padding:0 var(--space-md) calc(var(--space-3xl) + 60px)}}
+    @media(max-width:768px){.navbar__search{display:none}.navbar__menu-btn{display:flex}.mobile-nav{display:block}.hero-carousel{max-height:80vh;min-height:500px}.hero-controls{bottom:calc(var(--space-3xl) + 60px);right:var(--space-md)}body{padding-bottom:70px}.hero-slide__content{padding:0 var(--space-md) calc(var(--space-3xl) + 60px)}}
     @media(max-width:480px){.hero-slide__title{font-size:1.8rem}.hero-controls{display:none}}
   </style>
 </head>
@@ -511,21 +512,12 @@
   </nav>
 
   <!-- ═══ SCRIPTS ═══ -->
+  <!-- Global scripts -->
+  <script src="./assets/js/main.js"></script>
   <script>
     // Loading screen
     window.addEventListener('load', () => {
       setTimeout(() => document.getElementById('loading-screen').classList.add('hidden'), 1200);
-    });
-
-    // Navbar scroll
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 50);
-    }, { passive: true });
-
-    // Mobile menu toggle
-    document.getElementById('menu-btn').addEventListener('click', () => {
-      document.getElementById('nav-menu').classList.toggle('active');
     });
 
     // Hero Carousel

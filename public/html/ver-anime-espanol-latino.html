@@ -221,16 +221,8 @@
   </footer>
 
   <!-- ═══ SCRIPTS ═══ -->
+  <script src="../../assets/js/main.js"></script>
   <script>
-    // Navbar scroll
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 30));
-
-    // Mobile menu
-    document.getElementById('menuBtn')?.addEventListener('click', () => {
-      document.getElementById('navMenu')?.classList.toggle('active');
-    });
-
     // Scroll reveal
     const revealEls = document.querySelectorAll('.reveal');
     const revealObs = new IntersectionObserver((entries) => {
