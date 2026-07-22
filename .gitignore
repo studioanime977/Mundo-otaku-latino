@@ -1,0 +1,6 @@
+node_modules/
+package-lock.json
+public/anime-backup-pre-v3/
+public/anime-backup-ads-pre/
+*.log
+.DS_Store

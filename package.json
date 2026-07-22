@@ -14,5 +14,8 @@
     "static"
   ],
   "author": "StudioAnime977",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "sharp": "^0.35.3"
+  }
 }

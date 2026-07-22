@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/public/anime-backup-pre-v3/:path*", "destination": "/404" },
+    { "source": "/public/anime-backup-ads-pre/:path*", "destination": "/404" }
+  ],
   "headers": [
     {
       "source": "/sitemap.xml",

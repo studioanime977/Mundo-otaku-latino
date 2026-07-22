@@ -1,439 +1,588 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ver Anime Online en Español Latino | Mundo Otaku Latino</title>
-  <meta name="description"
-    content="Ver anime online en español latino: catálogo actualizado, series y películas en HD. Entra al catálogo y encuentra tu anime favorito.">
-  <meta name="robots" content="index,follow">
+  <meta name="description" content="Ver anime online en español latino: catálogo actualizado de +35 series y películas en HD. Naruto, One Piece, Attack on Titan, Demon Slayer y más. Entra gratis.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <link rel="canonical" href="https://mundootakulatino.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mundo Otaku Latino">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="Ver Anime Online en Español Latino | Mundo Otaku Latino">
-  <meta property="og:description"
-    content="Catálogo de anime en español latino: series y películas. Entra y encuentra tu anime favorito.">
+  <meta property="og:description" content="Catálogo de anime en español latino: +35 series y películas en HD gratis.">
   <meta property="og:url" content="https://mundootakulatino.vercel.app/">
-  <meta property="og:image" content="https://mundootakulatino.vercel.app/ico/logo.png">
+  <meta property="og:image" content="https://mundootakulatino.vercel.app/img/Attack%20on%20Titan%20S1.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ver Anime Online en Español Latino | Mundo Otaku Latino">
-  <meta name="twitter:description"
-    content="Catálogo de anime en español latino: series y películas. Entra y encuentra tu anime favorito.">
-  <meta name="twitter:image" content="https://mundootakulatino.vercel.app/ico/logo.png">
-  <script
-    type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Mundo Otaku Latino","url":"https://mundootakulatino.vercel.app/","inLanguage":"es","potentialAction":{"@type":"SearchAction","target":"https://mundootakulatino.vercel.app/public/html/catalogo.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3371772226648532"
-    crossorigin="anonymous"></script>
-  <link rel="icon" type="image/png" href="./ico/logo.png">
+  <meta name="twitter:title" content="Mundo Otaku Latino — Anime en Español Latino">
+  <meta name="twitter:description" content="+35 series y películas de anime en español latino. Gratis en HD.">
+  <meta name="twitter:image" content="https://mundootakulatino.vercel.app/img/Attack%20on%20Titan%20S1.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Mundo Otaku Latino","url":"https://mundootakulatino.vercel.app/","inLanguage":"es","potentialAction":{"@type":"SearchAction","target":"https://mundootakulatino.vercel.app/public/html/catalogo.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="./ico/logo.png">
+  <link rel="apple-touch-icon" href="./ico/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/design-system.css">
+
+  <!-- SOLO carousel mobile-nav + loading — TODO lo demás viene del design system -->
   <style>
-    :root {
-      --bg1: #0f0f23;
-      --bg2: #2d1b69;
-      --accent: #ff5cad;
-      --accent2: #ff8a80;
-      --text: #fff;
-      --muted: #c9c9c9
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box
-    }
-
-    html,
-    body {
-      width: 100%;
-      height: 100%
-    }
-
-    body {
-      display: grid;
-      place-items: center;
-      background: radial-gradient(1200px 600px at 20% 20%, rgba(255, 92, 173, 0.12), transparent 40%), radial-gradient(900px 500px at 80% 0%, rgba(255, 138, 128, 0.12), transparent 45%), linear-gradient(135deg, var(--bg1), var(--bg2));
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-      overflow: hidden
-    }
-
-    .scene {
-      position: relative;
-      width: min(900px, 92vw);
-      height: min(560px, 70vh);
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: saturate(140%) blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      overflow: hidden
-    }
-
-    .glow {
-      position: absolute;
-      inset: -40%;
-      filter: blur(40px);
-      background: conic-gradient(from 180deg at 50% 50%, rgba(255, 92, 173, 0.18), rgba(255, 138, 128, 0.14), rgba(255, 92, 173, 0.22), rgba(255, 138, 128, 0.18));
-      animation: spin 18s linear infinite;
-      pointer-events: none;
-      z-index: 0
-    }
-
-    .scene> :not(.glow) {
-      position: relative;
-      z-index: 1
-    }
-
-    .title {
-      position: relative;
-      text-align: center;
-      font-weight: 800;
-      letter-spacing: -0.5px
-    }
-
-    .title .brand {
-      display: block;
-      font-size: clamp(1.2rem, 4.8vw, 2.2rem);
-      color: #fff;
-      text-shadow: 0 0 8px rgba(0, 0, 0, 0.6), 0 6px 18px rgba(0, 0, 0, 0.45)
-    }
-
-    .title .headline {
-      display: block;
-      font-size: clamp(2rem, 8vw, 3.2rem);
-      background: linear-gradient(45deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 22px rgba(255, 92, 173, 0.35))
-    }
-
-    .subtitle {
-      opacity: 0.9;
-      color: var(--muted);
-      font-size: clamp(0.95rem, 2.6vw, 1.1rem);
-      text-align: center
-    }
-
-    .loader {
-      position: relative;
-      width: min(520px, 80%);
-      height: 10px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.15);
-      overflow: hidden
-    }
-
-    .bar {
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 100%;
-      width: 0;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      box-shadow: 0 0 18px rgba(255, 92, 173, 0.6);
-      animation: load 2400ms ease-in-out forwards
-    }
-
-    .dots {
-      display: inline-flex;
-      gap: 8px;
-      align-items: center
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      opacity: 0.8;
-      animation: pop 900ms ease-in-out infinite
-    }
-
-    .dot:nth-child(2) {
-      animation-delay: 150ms
-    }
-
-    .dot:nth-child(3) {
-      animation-delay: 300ms
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-      margin-top: 6px
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: linear-gradient(45deg, var(--accent), var(--accent2));
-      color: #000;
-      text-decoration: none;
-      font-weight: 700
-    }
-
-    .btn:active {
-      transform: scale(0.98)
-    }
-
-    .btn.secondary {
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.12)
-    }
-
-    .ornaments {
-      position: absolute;
-      inset: 0;
-      pointer-events: none
-    }
-
-    .orb {
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.3);
-      animation: float 7s ease-in-out infinite
-    }
-
-    .orb:nth-child(1) {
-      left: 8%;
-      top: 22%
-    }
-
-    .orb:nth-child(2) {
-      left: 18%;
-      top: 68%
-    }
-
-    .orb:nth-child(3) {
-      left: 76%;
-      top: 18%
-    }
-
-    .orb:nth-child(4) {
-      left: 86%;
-      top: 64%
-    }
-
-    .footer-splash {
-      width: min(900px, 92vw);
-      padding: 8px 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12)
-    }
-
-    .footer-title {
-      text-align: center;
-      font-weight: 700;
-      color: #fff;
-      opacity: 0.9
-    }
-
-    .social-links {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-      margin-top: 8px
-    }
-
-    .social-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 8px 10px;
-      text-decoration: none;
-      color: #fff
-    }
-
-    .social-item img {
-      width: 22px;
-      height: 22px;
-      border-radius: 4px;
-      object-fit: cover
-    }
-
-    @media (max-width:480px) {
-      .social-links {
-        grid-template-columns: repeat(2, 1fr)
-      }
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg)
-      }
-    }
-
-    @keyframes load {
-      to {
-        width: 100%
-      }
-    }
-
-    @keyframes pop {
-
-      0%,
-      100% {
-        transform: translateY(0);
-        opacity: 0.6
-      }
-
-      50% {
-        transform: translateY(-4px);
-        opacity: 1
-      }
-    }
-
-    @keyframes float {
-
-      0%,
-      100% {
-        transform: translateY(0)
-      }
-
-      50% {
-        transform: translateY(-10px)
-      }
-    }
-
-    .anime-character {
-      position: fixed;
-      bottom: 0;
-      right: 0;
-      width: clamp(180px, 25vw, 320px);
-      height: auto;
-      pointer-events: none;
-      z-index: 999;
-      opacity: 0.95;
-      animation: slideInRight 1s ease-out, float 4s ease-in-out 1s infinite
-    }
-
-    @keyframes slideInRight {
-      from {
-        transform: translateX(100%);
-        opacity: 0
-      }
-
-      to {
-        transform: translateX(0);
-        opacity: 0.95
-      }
-    }
-
-    @media (max-width:768px) {
-      .anime-character {
-        width: clamp(140px, 30vw, 200px);
-        right: 0
-      }
-    }
-
-    @media (max-width:480px) {
-      .scene {
-        height: min(520px, 72vh);
-        gap: 20px
-      }
-
-      .title .headline {
-        font-size: clamp(1.8rem, 9vw, 2.6rem)
-      }
-
-      .loader {
-        height: 8px
-      }
-
-      .anime-character {
-        width: 120px;
-        opacity: 0.8
-      }
-    }
+    .hero-carousel{position:relative;width:100%;height:100vh;min-height:600px;max-height:900px;overflow:hidden;background:var(--bg-primary)}
+    .hero-carousel__slides{position:absolute;inset:0}
+    .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out);transform:scale(1.05);pointer-events:none}
+    .hero-slide.active{opacity:1;transform:scale(1);pointer-events:auto;z-index:1}
+    .hero-slide__bg{position:absolute;inset:0}
+    .hero-slide__bg img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+    .hero-slide__bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--bg-primary) 0%,rgba(10,10,15,.6) 40%,rgba(10,10,15,.2) 70%,rgba(10,10,15,.4) 100%),linear-gradient(to right,rgba(10,10,15,.85) 0%,rgba(10,10,15,.3) 50%,transparent 100%)}
+    .hero-slide__content{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:0 var(--space-lg) var(--space-3xl);max-width:var(--container-max);margin:0 auto}
+    .hero-slide__badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:rgba(255,92,173,.15);border:1px solid rgba(255,92,173,.3);border-radius:var(--radius-full);font-size:.7rem;font-weight:700;color:var(--accent-primary);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:var(--space-md);opacity:0;transform:translateY(20px);transition:all .6s var(--ease-out) .3s}
+    .hero-slide.active .hero-slide__badge{opacity:1;transform:translateY(0)}
+    .hero-slide__title{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.05;letter-spacing:-1px;margin-bottom:var(--space-sm);text-shadow:0 4px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(30px);transition:all .7s var(--ease-out) .4s}
+    .hero-slide.active .hero-slide__title{opacity:1;transform:translateY(0)}
+    .hero-slide__subtitle{font-size:clamp(.9rem,2vw,1.1rem);color:var(--text-secondary);margin-bottom:var(--space-md);max-width:500px;opacity:0;transform:translateY(20px);transition:all .6s var(--ease-out) .5s}
+    .hero-slide.active .hero-slide__subtitle{opacity:1;transform:translateY(0)}
+    .hero-slide__meta{display:flex;align-items:center;gap:var(--space-md);margin-bottom:var(--space-lg);flex-wrap:wrap;opacity:0;transform:translateY(20px);transition:all .6s var(--ease-out) .55s}
+    .hero-slide.active .hero-slide__meta{opacity:1;transform:translateY(0)}
+    .hero-slide__meta .tag{opacity:0;transform:translateY(10px);transition:all .4s var(--ease-out)}
+    .hero-slide.active .hero-slide__meta .tag{opacity:1;transform:translateY(0)}
+    .hero-slide.active .hero-slide__meta .tag:nth-child(1){transition-delay:.6s}
+    .hero-slide.active .hero-slide__meta .tag:nth-child(2){transition-delay:.7s}
+    .hero-slide.active .hero-slide__meta .tag:nth-child(3){transition-delay:.8s}
+    .hero-slide.active .hero-slide__meta .tag:nth-child(4){transition-delay:.9s}
+    .hero-slide__actions{display:flex;gap:var(--space-md);flex-wrap:wrap;opacity:0;transform:translateY(20px);transition:all .6s var(--ease-out) .65s}
+    .hero-slide.active .hero-slide__actions{opacity:1;transform:translateY(0)}
+    .hero-controls{position:absolute;bottom:var(--space-3xl);right:var(--space-lg);z-index:10;display:flex;align-items:center;gap:var(--space-sm)}
+    .hero-controls__dots{display:flex;gap:8px}
+    .hero-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);border:none;cursor:pointer;transition:all var(--duration-normal) var(--ease-out)}
+    .hero-dot.active{width:32px;border-radius:4px;background:var(--accent-primary)}
+    .hero-controls__arrows{display:flex;gap:4px;margin-left:var(--space-sm)}
+    .hero-arrow{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:var(--text-primary);display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;transition:all var(--duration-fast) var(--ease-out)}
+    .hero-arrow:hover{background:rgba(255,92,173,.2);border-color:var(--accent-primary)}
+    .mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,15,.95);backdrop-filter:blur(20px);border-top:1px solid var(--border-subtle);z-index:var(--z-header);padding:var(--space-sm) 0;padding-bottom:env(safe-area-inset-bottom,var(--space-sm))}
+    .mobile-nav__inner{display:flex;justify-content:space-around;align-items:center}
+    .mobile-nav__item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:var(--space-xs) var(--space-sm);color:var(--text-muted);font-size:.65rem;font-weight:600;transition:color var(--duration-fast);text-decoration:none}
+    .mobile-nav__item.active,.mobile-nav__item:hover{color:var(--accent-primary)}
+    .mobile-nav__item svg{width:22px;height:22px}
+    .loading-screen{position:fixed;inset:0;background:var(--bg-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;transition:opacity .6s var(--ease-out),visibility .6s}
+    .loading-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .loading-logo{width:80px;height:80px;margin-bottom:var(--space-lg);animation:logoPulse 1.5s ease-in-out infinite}
+    .loading-bar{width:200px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+    .loading-bar__fill{height:100%;width:0%;background:var(--accent-gradient);border-radius:2px;animation:loadFill 1.2s var(--ease-out) forwards}
+    @keyframes logoPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px rgba(255,92,173,.3))}50%{transform:scale(1.05);filter:drop-shadow(0 0 25px rgba(255,92,173,.6))}}
+    @keyframes loadFill{to{width:100%}}
+    .cta-banner{position:relative;max-width:var(--container-narrow);margin:0 auto;padding:var(--space-3xl) var(--space-xl);background:var(--bg-card);border:1px solid var(--border-accent);border-radius:var(--radius-xl);overflow:hidden;text-align:center}
+    .cta-banner::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg at 50% 50%,rgba(255,92,173,.1),rgba(139,92,246,.08),rgba(59,130,246,.06),rgba(255,92,173,.1));animation:spin 20s linear infinite;pointer-events:none}
+    .cta-banner>*{position:relative;z-index:1}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:768px){.navbar__nav{display:none!important}.navbar__search{display:none}.navbar__menu-btn{display:flex}.mobile-nav{display:block}.hero-carousel{max-height:80vh;min-height:500px}.hero-controls{bottom:calc(var(--space-3xl) + 60px);right:var(--space-md)}body{padding-bottom:70px}.hero-slide__content{padding:0 var(--space-md) calc(var(--space-3xl) + 60px)}}
+    @media(max-width:480px){.hero-slide__title{font-size:1.8rem}.hero-controls{display:none}}
   </style>
 </head>
-
 <body>
-  <div class="scene" role="dialog" aria-live="polite" aria-label="Bienvenido">
-    <div class="glow"></div>
-    <div class="title">
-      <span class="brand">Bienvenido a</span>
-      <span class="headline">Mundo Otaku Latino</span>
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loading-screen">
+    <img src="./ico/logo.png" alt="" class="loading-logo">
+    <div class="loading-bar"><div class="loading-bar__fill"></div></div>
+  </div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="./index.html" class="navbar__logo">
+        <img src="./ico/logo.png" alt="MOL">
+        Mundo Otaku Latino
+      </a>
+      <div class="navbar__nav" id="nav-menu">
+        <a href="./index.html" class="navbar__link active">Inicio</a>
+        <a href="./public/html/catalogo.html" class="navbar__link">Catálogo</a>
+        <a href="./public/html/ver-anime-espanol-latino.html" class="navbar__link">Ver Anime</a>
+        <a href="https://exe.io/ANIMETV" target="_blank" rel="noopener" class="navbar__link">APK</a>
+      </div>
+      <div class="navbar__search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Buscar anime..." id="search-input">
+      </div>
+      <button class="navbar__menu-btn" id="menu-btn" aria-label="Menú">☰</button>
     </div>
-    <div class="subtitle">Preparando tu experiencia anime <span class="dots"><span class="dot"></span><span
-          class="dot"></span><span class="dot"></span></span></div>
-    <div class="loader">
-      <div class="bar"></div>
-    </div>
-    <div class="actions">
-      <a class="btn" href="./public/html/catalogo.html">Entrar ahora</a>
-      <a class="btn secondary" href="./public/html/ver-anime-espanol-latino.html">Ver anime español latino</a>
-    </div>
-    <div class="ornaments"><span class="orb"></span><span class="orb"></span><span class="orb"></span><span
-        class="orb"></span></div>
-    <div class="footer-splash" aria-label="Redes sociales">
-      <div class="footer-title">Mundo Otaku Latino | StudioOtaku</div>
-      <div class="social-links" aria-label="Redes sociales y canales oficiales">
-        <a class="social-item" href="https://exe.io/ANIMETV" target="_blank" rel="noopener"
-          aria-label="APP Anime TV"><img src="./ico/logo.png" alt="APP Anime TV" /><span>APP Anime TV</span></a>
-        <a class="social-item" href="https://t.me/Mundoootakulatino" target="_blank" rel="noopener"
-          aria-label="Canal de Telegram"><img src="./ico/telegram.webp" alt="Telegram" /><span>Canal Telegram</span></a>
-        <a class="social-item" href="https://t.me/qquiCA9FiB41MDkx" target="_blank" rel="noopener"
-          aria-label="Grupo de Telegram"><img src="./ico/telegram.webp" alt="Telegram Grupo" /><span>Grupo
-            Telegram</span></a>
-        <a class="social-item" href="https://rumble.com/c/c-6184817?e9s=src_v1_clr" target="_blank" rel="noopener"
-          aria-label="Página de Rumble"><img src="./ico/RUMBLE.webp" alt="Rumble" /><span>Página en Rumble</span></a>
-        <a class="social-item" href="https://www.facebook.com/STUDIOOTAKU01" target="_blank" rel="noopener"
-          aria-label="Facebook Studio"><img src="./ico/facebook.png" alt="Facebook" /><span>Facebook</span></a>
-        <a class="social-item" href="https://www.facebook.com/groups/723496132540351" target="_blank" rel="noopener"
-          aria-label="Grupo de Anime en Facebook"><img src="./ico/facebook.png" alt="Facebook Grupo Anime" /><span>Grupo
-            Anime</span></a>
-        <a class="social-item" href="https://www.facebook.com/groups/1071796301003086" target="_blank" rel="noopener"
-          aria-label="Grupo de Free Fire en Facebook"><img src="./ico/facebook.png"
-            alt="Facebook Grupo Free Fire" /><span>Grupo Free Fire</span></a>
-        <a class="social-item" href="https://www.tiktok.com/@studiootaku01" target="_blank" rel="noopener"
-          aria-label="TikTok"><img src="./ico/TIKTOK.webp" alt="TikTok" /><span>TikTok</span></a>
-        <a class="social-item" href="https://www.instagram.com/studiootaku01" target="_blank" rel="noopener"
-          aria-label="Instagram"><img src="./ico/INSTAGRAM.webp" alt="Instagram" /><span>Instagram</span></a>
-        <a class="social-item" href="https://github.com/studioanime977" target="_blank" rel="noopener"
-          aria-label="GitHub"><img src="./ico/GUITHUP.webp" alt="GitHub" /><span>GitHub</span></a>
-        <a class="social-item" href="https://www.youtube.com/@STUDIOOTAKU1" target="_blank" rel="noopener"
-          aria-label="YouTube"><img src="./ico/youtube.png" alt="YouTube" /><span>YouTube</span></a>
-        <a class="social-item" href="https://chat.whatsapp.com/LgQP3YXx2eS2XRav5ashRm" target="_blank" rel="noopener"
-          aria-label="WhatsApp"><img src="./ico/whatsapp.webp" alt="WhatsApp" /><span>WhatsApp</span></a>
+  </nav>
+
+  <!-- ═══ HERO CAROUSEL ═══ -->
+  <section class="hero-carousel" id="hero-carousel">
+    <div class="hero-carousel__slides">
+
+      <!-- Slide 1 -->
+      <div class="hero-slide active" data-index="0">
+        <div class="hero-slide__bg">
+          <img src="./img/Attack%20on%20Titan%20S4.webp" alt="Attack on Titan" width="1920" height="1080">
+        </div>
+        <div class="hero-slide__content">
+          <div class="hero-slide__badge">🔥 Popular</div>
+          <h2 class="hero-slide__title">Attack on Titan</h2>
+          <p class="hero-slide__subtitle">La humanidad lucha por su supervivencia contra titanes gigantes que devoran personas sin razón aparente.</p>
+          <div class="hero-slide__meta">
+            <span class="tag tag--active">4 Temporadas</span>
+            <span class="tag">Acción</span>
+            <span class="tag">Drama</span>
+            <span class="tag">Fantasía Oscura</span>
+          </div>
+          <div class="hero-slide__actions">
+            <a href="./public/anime/attack-on-titan/attack-on-titan.html" class="btn btn--primary">▶ Ver Ahora</a>
+            <a href="./public/anime/attack-on-titan/attack-on-titan.html" class="btn btn--secondary">Más Info</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide" data-index="1">
+        <div class="hero-slide__bg">
+          <img src="./img/JujutsuKaisens3portada.webp" alt="Jujutsu Kaisen" loading="lazy" width="1920" height="1080">
+        </div>
+        <div class="hero-slide__content">
+          <div class="hero-slide__badge">⚡ En Tendencia</div>
+          <h2 class="hero-slide__title">Jujutsu Kaisen</h2>
+          <p class="hero-slide__subtitle">Yuji Itadori se une a una组织 de exorcistas para eliminar una maldición que amenaza al mundo.</p>
+          <div class="hero-slide__meta">
+            <span class="tag tag--active">3 Temporadas</span>
+            <span class="tag">Acción</span>
+            <span class="tag">Sobrenatural</span>
+          </div>
+          <div class="hero-slide__actions">
+            <a href="./public/anime/jujutsu-kaisen/jujutsu-kaisen.html" class="btn btn--primary">▶ Ver Ahora</a>
+            <a href="./public/anime/jujutsu-kaisen/jujutsu-kaisen.html" class="btn btn--secondary">Más Info</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="hero-slide" data-index="2">
+        <div class="hero-slide__bg">
+          <img src="./img/kimetsu%20tem%204.webp" alt="Demon Slayer" loading="lazy" width="1920" height="1080">
+        </div>
+        <div class="hero-slide__content">
+          <div class="hero-slide__badge">🗡️ Clásico</div>
+          <h2 class="hero-slide__title">Kimetsu no Yaiba</h2>
+          <p class="hero-slide__subtitle">Tanjiro Kamado se convierte en cazador de demonios para vengar a su familia y salvar a su hermana.</p>
+          <div class="hero-slide__meta">
+            <span class="tag tag--active">4+ Temporadas</span>
+            <span class="tag">Acción</span>
+            <span class="tag">Aventura</span>
+          </div>
+          <div class="hero-slide__actions">
+            <a href="./public/anime/demon-slayer/demon-slayer.html" class="btn btn--primary">▶ Ver Ahora</a>
+            <a href="./public/anime/demon-slayer/demon-slayer.html" class="btn btn--secondary">Más Info</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="hero-slide" data-index="3">
+        <div class="hero-slide__bg">
+          <img src="./img/Solo%20Leveling%20season%201.webp" alt="Solo Leveling" loading="lazy" width="1920" height="1080">
+        </div>
+        <div class="hero-slide__content">
+          <div class="hero-slide__badge">🆕 Nuevo</div>
+          <h2 class="hero-slide__title">Solo Leveling</h2>
+          <p class="hero-slide__subtitle">Sung Jinwoo, el cazador más débil, despierta un poder oculto que lo convierte en el más fuerte de todos.</p>
+          <div class="hero-slide__meta">
+            <span class="tag tag--active">2 Temporadas</span>
+            <span class="tag">Acción</span>
+            <span class="tag">Fantasía</span>
+          </div>
+          <div class="hero-slide__actions">
+            <a href="./public/anime/solo-leveling/solo-leveling.html" class="btn btn--primary">▶ Ver Ahora</a>
+            <a href="./public/anime/solo-leveling/solo-leveling.html" class="btn btn--secondary">Más Info</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5 -->
+      <div class="hero-slide" data-index="4">
+        <div class="hero-slide__bg">
+          <img src="./img/One%20Piece%20Wano.webp" alt="One Piece" loading="lazy" width="1920" height="1080">
+        </div>
+        <div class="hero-slide__content">
+          <div class="hero-slide__badge">🏴‍☠️ Leyenda</div>
+          <h2 class="hero-slide__title">One Piece</h2>
+          <p class="hero-slide__subtitle">Monkey D. Luffy y su tripulación navegan los mares en busca del tesoro definitivo: One Piece.</p>
+          <div class="hero-slide__meta">
+            <span class="tag tag--active">20+ Temporadas</span>
+            <span class="tag">Aventura</span>
+            <span class="tag">Comedia</span>
+          </div>
+          <div class="hero-slide__actions">
+            <a href="./public/anime/one-piece/one-piece.html" class="btn btn--primary">▶ Ver Ahora</a>
+            <a href="./public/anime/one-piece/one-piece.html" class="btn btn--secondary">Más Info</a>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-  <img src="./ico/personaje-anime .webp" alt="Personaje Anime" class="anime-character" loading="lazy">
+
+    <div class="hero-controls">
+      <div class="hero-controls__dots" id="hero-dots">
+        <button class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+        <button class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+        <button class="hero-dot" data-slide="3" aria-label="Slide 4"></button>
+        <button class="hero-dot" data-slide="4" aria-label="Slide 5"></button>
+      </div>
+      <div class="hero-controls__arrows">
+        <button class="hero-arrow" id="hero-prev" aria-label="Anterior">‹</button>
+        <button class="hero-arrow" id="hero-next" aria-label="Siguiente">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TENDENCIAS ═══ -->
+  <section class="section reveal">
+    <div class="container">
+      <div class="section__header">
+        <h2 class="section__title"><span>🔥</span> Tendencias</h2>
+        <a href="./public/html/catalogo.html" class="section__see-all">Ver todo →</a>
+      </div>
+    </div>
+    <div class="carousel" style="padding:0 var(--space-lg);max-width:var(--container-max);margin:0 auto;">
+      <a href="./public/anime/attack-on-titan/attack-on-titan.html" class="carousel__item carousel__item--card">
+        <div class="anime-card">
+          <div class="anime-card__poster">
+            <img src="./img/Attack%20on%20Titan%20S1.webp" alt="Attack on Titan" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--new">HD</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">Attack on Titan</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 9.0</span> · 4 Temporadas</div>
+          </div>
+        </div>
+      </a>
+      <a href="./public/anime/jujutsu-kaisen/jujutsu-kaisen.html" class="carousel__item carousel__item--card">
+        <div class="anime-card">
+          <div class="anime-card__poster">
+            <img src="./img/Jujutsu%20Kaisen%20S1.webp" alt="Jujutsu Kaisen" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--new">HD</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">Jujutsu Kaisen</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 8.8</span> · 3 Temporadas</div>
+          </div>
+        </div>
+      </a>
+      <a href="./public/anime/demon-slayer/demon-slayer.html" class="carousel__item carousel__item--card">
+        <div class="anime-card">
+          <div class="anime-card__poster">
+            <img src="./img/Kimetsu%20No%20Yaiba%20temporada%201.webp" alt="Demon Slayer" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--new">HD</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">Kimetsu no Yaiba</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 8.9</span> · 4+ Temporadas</div>
+          </div>
+        </div>
+      </a>
+      <a href="./public/anime/solo-leveling/solo-leveling.html" class="carousel__item carousel__item--card">
+        <div class="anime-card">
+          <div class="anime-card__poster">
+            <img src="./img/Solo%20Leveling%20season%201.webp" alt="Solo Leveling" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--sub">SUB</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">Solo Leveling</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 8.7</span> · 2 Temporadas</div>
+          </div>
+        </div>
+      </a>
+      <a href="./public/anime/spy-x-family/spy-x-family.html" class="carousel__item carousel__item--card">
+        <div class="anime-card">
+          <div class="anime-card__poster">
+            <img src="./img/Spy%20x%20Family%20S1.webp" alt="Spy x Family" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--new">HD</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">Spy x Family</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 8.6</span> · 2 Temporadas</div>
+          </div>
+        </div>
+      </a>
+      <a href="./public/anime/chainsaw-man/chainsaw-man.html" class="carousel__item carousel__item--card">
+        <div class="anime-card">
+          <div class="anime-card__poster">
+            <img src="./img/Chainsaw%20Man%20S1.webp" alt="Chainsaw Man" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--sub">SUB</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">Chainsaw Man</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 8.5</span> · 2 Temporadas</div>
+          </div>
+        </div>
+      </a>
+      <a href="./public/anime/naruto/naruto.html" class="carousel__item carousel__item--card">
+        <div class="anime-card">
+          <div class="anime-card__poster">
+            <img src="./img/Naruto%20Shippuden.webp" alt="Naruto Shippuden" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--hd">CLÁSICO</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">Naruto Shippuden</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 8.7</span> · Clásico</div>
+          </div>
+        </div>
+      </a>
+      <a href="./public/anime/one-piece/one-piece.html" class="carousel__item carousel__item--card">
+        <div class="anime-card">
+          <div class="anime-card__poster">
+            <img src="./img/One%20Piece%20Wano.webp" alt="One Piece" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--hd">LEYENDA</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">One Piece</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 9.1</span> · 20+ Temporadas</div>
+          </div>
+        </div>
+      </a>
+      <a href="./public/anime/boku-no-hero-academia/boku-no-hero-academia.html" class="carousel__item carousel__item--card">
+        <div class="anime-card">
+          <div class="anime-card__poster">
+            <img src="./img/BokunoHeroAcademia%20S1.webp" alt="Boku no Hero Academia" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--new">HD</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">Boku no Hero Academia</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 8.3</span> · 7 Temporadas</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ NUEVOS EPISODIOS ═══ -->
+  <section class="section reveal">
+    <div class="container">
+      <div class="section__header">
+        <h2 class="section__title"><span>🆕</span> Nuevos Episodios</h2>
+        <a href="./public/html/catalogo.html" class="section__see-all">Ver todo →</a>
+      </div>
+    </div>
+    <div class="carousel" style="padding:0 var(--space-lg);max-width:var(--container-max);margin:0 auto;">
+      <a href="./public/anime/solo-leveling/solo-leveling.html" class="carousel__item carousel__item--wide">
+        <div class="anime-card">
+          <div class="anime-card__poster" style="aspect-ratio:16/9;">
+            <img src="./img/Solo%20Leveling%20season%202.webp" alt="Solo Leveling S2" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--new">NUEVO</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">Solo Leveling Temporada 2</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 8.9</span> · Reciente</div>
+          </div>
+        </div>
+      </a>
+      <a href="./public/anime/jujutsu-kaisen/jujutsu-kaisen.html" class="carousel__item carousel__item--wide">
+        <div class="anime-card">
+          <div class="anime-card__poster" style="aspect-ratio:16/9;">
+            <img src="./img/Jujutsu%20Kaisen%20S2.webp" alt="Jujutsu Kaisen S2" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--new">NUEVO</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">Jujutsu Kaisen Temporada 2</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 9.0</span> · Reciente</div>
+          </div>
+        </div>
+      </a>
+      <a href="./public/anime/chainsaw-man/chainsaw-man.html" class="carousel__item carousel__item--wide">
+        <div class="anime-card">
+          <div class="anime-card__poster" style="aspect-ratio:16/9;">
+            <img src="./img/Chain%20saw%20man%20reze%20arc%20.webp" alt="Chainsaw Man Reze Arc" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--sub">ARC</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">Chainsaw Man — Reze Arc</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 8.8</span> · Reciente</div>
+          </div>
+        </div>
+      </a>
+      <a href="./public/anime/mushoku-tensei/mushoku-tensei.html" class="carousel__item carousel__item--wide">
+        <div class="anime-card">
+          <div class="anime-card__poster" style="aspect-ratio:16/9;">
+            <img src="./img/Mushoku%20Tensei%20temporada%202.webp" alt="Mushoku Tensei S2" loading="lazy">
+            <div class="anime-card__badge anime-card__badge--new">NUEVO</div>
+            <div class="anime-card__play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          </div>
+          <div class="anime-card__info">
+            <div class="anime-card__title">Mushoku Tensei Temporada 2</div>
+            <div class="anime-card__meta"><span style="color:#fbbf24">★ 8.6</span> · Reciente</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="section reveal" style="padding-left:var(--space-lg);padding-right:var(--space-lg);">
+    <div class="cta-banner">
+      <h2 style="font-size:clamp(1.5rem,4vw,2.5rem);font-weight:900;margin-bottom:var(--space-md);">¿Listo para <span style="background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">ver anime</span>?</h2>
+      <p style="color:var(--text-secondary);font-size:1rem;margin-bottom:var(--space-xl);max-width:500px;margin-left:auto;margin-right:auto;">Explora nuestro catálogo completo con más de 35 series y películas en español latino, todos gratis en HD.</p>
+      <a href="./public/html/catalogo.html" class="btn btn--primary">Explorar Catálogo →</a>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">Mundo Otaku Latino</div>
+          <p class="footer__desc">Tu plataforma favorita para ver anime en español latino. +35 series y películas en HD, totalmente gratis.</p>
+          <div class="footer__socials" style="margin-top:var(--space-md);">
+            <a class="footer__social" href="https://t.me/Mundoootakulatino" target="_blank" rel="noopener" title="Telegram"><img src="./ico/telegram.webp" alt="Telegram"></a>
+            <a class="footer__social" href="https://www.facebook.com/STUDIOOTAKU01" target="_blank" rel="noopener" title="Facebook"><img src="./ico/facebook.webp" alt="Facebook"></a>
+            <a class="footer__social" href="https://www.tiktok.com/@studiootaku01" target="_blank" rel="noopener" title="TikTok"><img src="./ico/TIKTOK.webp" alt="TikTok"></a>
+            <a class="footer__social" href="https://www.instagram.com/studiootaku01" target="_blank" rel="noopener" title="Instagram"><img src="./ico/INSTAGRAM.webp" alt="Instagram"></a>
+            <a class="footer__social" href="https://www.youtube.com/@STUDIOOTAKU1" target="_blank" rel="noopener" title="YouTube"><img src="./ico/youtube.webp" alt="YouTube"></a>
+            <a class="footer__social" href="https://github.com/studioanime977" target="_blank" rel="noopener" title="GitHub"><img src="./ico/GUITHUP.webp" alt="GitHub"></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__heading">Navegación</h4>
+          <div class="footer__links">
+            <a href="./index.html" class="footer__link">Inicio</a>
+            <a href="./public/html/catalogo.html" class="footer__link">Catálogo</a>
+            <a href="./public/html/ver-anime-espanol-latino.html" class="footer__link">Ver Anime</a>
+            <a href="https://exe.io/ANIMETV" target="_blank" rel="noopener" class="footer__link">Descargar APK</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__heading">Populares</h4>
+          <div class="footer__links">
+            <a href="./public/anime/attack-on-titan/attack-on-titan.html" class="footer__link">Attack on Titan</a>
+            <a href="./public/anime/demon-slayer/demon-slayer.html" class="footer__link">Demon Slayer</a>
+            <a href="./public/anime/jujutsu-kaisen/jujutsu-kaisen.html" class="footer__link">Jujutsu Kaisen</a>
+            <a href="./public/anime/naruto/naruto.html" class="footer__link">Naruto</a>
+            <a href="./public/anime/one-piece/one-piece.html" class="footer__link">One Piece</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__heading">Comunidad</h4>
+          <div class="footer__links">
+            <a href="https://t.me/Mundoootakulatino" target="_blank" rel="noopener" class="footer__link">Canal Telegram</a>
+            <a href="https://t.me/qquiCA9FiB41MDkx" target="_blank" rel="noopener" class="footer__link">Grupo Telegram</a>
+            <a href="https://www.facebook.com/groups/723496132540351" target="_blank" rel="noopener" class="footer__link">Grupo Facebook</a>
+            <a href="https://chat.whatsapp.com/LgQP3YXx2eS2XRav5ashRm" target="_blank" rel="noopener" class="footer__link">WhatsApp</a>
+            <a href="https://rumble.com/c/c-6184817?e9s=src_v1_clr" target="_blank" rel="noopener" class="footer__link">Rumble</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copyright">© 2025 Mundo Otaku Latino — StudioOtaku. Todos los derechos reservados.</span>
+        <span class="footer__copyright">Hecho con ❤️ para la comunidad otaku</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ MOBILE NAV ═══ -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav__inner">
+      <a href="./index.html" class="mobile-nav__item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Inicio
+      </a>
+      <a href="./public/html/catalogo.html" class="mobile-nav__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Catálogo
+      </a>
+      <a href="./public/html/ver-anime-espanol-latino.html" class="mobile-nav__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Ver Anime
+      </a>
+      <a href="https://exe.io/ANIMETV" target="_blank" rel="noopener" class="mobile-nav__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        APK
+      </a>
+    </div>
+  </nav>
+
+  <!-- ═══ SCRIPTS ═══ -->
   <script>
-    (() => {
-      const REDIRECT_TO = './public/html/catalogo.html';
-      const DELAY_MS = 5000;
+    // Loading screen
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('loading-screen').classList.add('hidden'), 1200);
+    });
 
-      let canceled = false;
-      const cancel = () => { canceled = true; };
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
 
-      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((evt) => {
-        window.addEventListener(evt, cancel, { passive: true, once: true });
-      });
+    // Mobile menu toggle
+    document.getElementById('menu-btn').addEventListener('click', () => {
+      document.getElementById('nav-menu').classList.toggle('active');
+    });
 
-      window.setTimeout(() => {
-        if (canceled) return;
-        if (document.visibilityState !== 'visible') return;
-        window.location.href = REDIRECT_TO;
-      }, DELAY_MS);
-    })();
+    // Hero Carousel
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    let current = 0, timer;
+
+    function go(i) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (i + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+      clearInterval(timer);
+      timer = setInterval(() => go(current + 1), 6000);
+    }
+
+    dots.forEach(d => d.addEventListener('click', () => go(+d.dataset.slide)));
+    document.getElementById('hero-next').addEventListener('click', () => go(current + 1));
+    document.getElementById('hero-prev').addEventListener('click', () => go(current - 1));
+
+    // Touch swipe
+    let tx = 0;
+    const h = document.getElementById('hero-carousel');
+    h.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    h.addEventListener('touchend', e => {
+      const d = tx - e.changedTouches[0].clientX;
+      if (Math.abs(d) > 50) go(d > 0 ? current + 1 : current - 1);
+    }, { passive: true });
+
+    timer = setInterval(() => go(current + 1), 6000);
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Search
+    document.getElementById('search-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.value.trim()) {
+        window.location.href = `./public/html/catalogo.html?q=${encodeURIComponent(e.target.value.trim())}`;
+      }
+    });
+
+    // Drag scroll for carousels
+    document.querySelectorAll('.carousel').forEach(s => {
+      let down = false, x, sl;
+      s.addEventListener('mousedown', e => { down = true; s.style.cursor = 'grabbing'; x = e.pageX - s.offsetLeft; sl = s.scrollLeft; });
+      s.addEventListener('mouseleave', () => { down = false; s.style.cursor = 'grab'; });
+      s.addEventListener('mouseup', () => { down = false; s.style.cursor = 'grab'; });
+      s.addEventListener('mousemove', e => { if (!down) return; e.preventDefault(); s.scrollLeft = sl - (e.pageX - s.offsetLeft - x) * 1.5; });
+      s.style.cursor = 'grab';
+    });
   </script>
-</body>
 
+  <!-- Ads: Monetag zones injected via ads.js -->
+  <script src="./assets/js/ads.js" defer></script>
+</body>
 </html>

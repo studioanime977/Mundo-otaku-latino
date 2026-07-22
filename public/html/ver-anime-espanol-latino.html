@@ -1,205 +1,277 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ver Anime Online en Español Latino | Mundo Otaku Latino</title>
-    <meta name="description" content="Ver anime online en español latino: catálogo actualizado, series y películas en HD. Entra al catálogo y encuentra tu anime favorito en Mundo Otaku Latino." />
-    <meta name="robots" content="index,follow" />
-    <link rel="canonical" href="https://mundootakulatino.vercel.app/public/html/ver-anime-espanol-latino.html" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ver Anime Online en Español Latino | Mundo Otaku Latino</title>
+  <meta name="description" content="Ver anime online en español latino: catálogo actualizado, series y películas en HD. Entra al catálogo y encuentra tu anime favorito en Mundo Otaku Latino.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mundootakulatino.vercel.app/public/html/ver-anime-espanol-latino.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mundo Otaku Latino">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Ver Anime Online en Español Latino | Mundo Otaku Latino">
+  <meta property="og:description" content="Catálogo de anime en español latino: series y películas en HD. Entra al catálogo y encuentra tu anime favorito.">
+  <meta property="og:url" content="https://mundootakulatino.vercel.app/public/html/ver-anime-espanol-latino.html">
+  <meta property="og:image" content="https://mundootakulatino.vercel.app/ico/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ver Anime Online en Español Latino | Mundo Otaku Latino">
+  <meta name="twitter:description" content="Catálogo de anime en español latino: series y películas en HD. Entra al catálogo y encuentra tu anime favorito.">
+  <meta name="twitter:image" content="https://mundootakulatino.vercel.app/ico/logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Ver Anime Online en Español Latino","url":"https://mundootakulatino.vercel.app/public/html/ver-anime-espanol-latino.html","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"Mundo Otaku Latino","url":"https://mundootakulatino.vercel.app/"}}</script>
+  <link rel="stylesheet" href="../../css/design-system.css">
+  <link rel="icon" type="image/png" href="../../ico/logo.png">
+  <link rel="apple-touch-icon" href="../../ico/logo.png">
+  <link rel="shortcut icon" href="../../ico/logo.png">
+  <style>
+    /* Page-specific hero for SEO landing */
+    .seo-hero {
+      margin-top: calc(var(--header-height) + var(--space-xl));
+      position: relative; z-index: 2;
+    }
+    .seo-hero__card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: var(--space-2xl) var(--space-xl);
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .seo-hero__card::before {
+      content: ''; position: absolute; inset: -40%;
+      filter: blur(60px);
+      background: conic-gradient(from 180deg at 50% 50%, rgba(255,92,173,0.15), rgba(255,138,128,0.1), rgba(255,92,173,0.18), rgba(255,138,128,0.12));
+      pointer-events: none;
+    }
+    .seo-hero__inner { position: relative; z-index: 1; }
+    .seo-hero__brand {
+      display: flex; align-items: center; gap: var(--space-sm);
+      font-weight: 800; margin-bottom: var(--space-md); opacity: 0.9;
+    }
+    .seo-hero__brand img { width: 32px; height: 32px; border-radius: var(--radius-sm); }
+    .seo-hero__title {
+      font-size: clamp(2rem, 5vw, 3rem); font-weight: 900;
+      letter-spacing: -0.5px; line-height: 1.1; margin: 0 0 var(--space-md);
+    }
+    .seo-hero__title span {
+      background: var(--accent-gradient); -webkit-background-clip: text;
+      background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .seo-hero__desc {
+      font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7;
+      max-width: 65ch; margin: 0 0 var(--space-xl);
+    }
+    .seo-hero__actions { display: flex; gap: var(--space-md); flex-wrap: wrap; }
 
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Mundo Otaku Latino" />
-    <meta property="og:locale" content="es_MX" />
-    <meta property="og:title" content="Ver Anime Online en Español Latino | Mundo Otaku Latino" />
-    <meta property="og:description" content="Catálogo de anime en español latino: series y películas en HD. Entra al catálogo y encuentra tu anime favorito." />
-    <meta property="og:url" content="https://mundootakulatino.vercel.app/public/html/ver-anime-espanol-latino.html" />
-    <meta property="og:image" content="https://mundootakulatino.vercel.app/ico/logo.png" />
+    /* Info grid */
+    .info-grid {
+      display: grid; gap: var(--space-lg); margin-top: var(--space-2xl);
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .info-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: var(--space-xl);
+      transition: all var(--duration-normal) var(--ease-out);
+    }
+    .info-card:hover {
+      border-color: var(--accent-primary); transform: translateY(-4px);
+      box-shadow: var(--shadow-glow);
+    }
+    .info-card h2 { font-size: 1.15rem; font-weight: 700; margin: 0 0 var(--space-sm); }
+    .info-card p { margin: 0; color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem; }
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ver Anime Online en Español Latino | Mundo Otaku Latino" />
-    <meta name="twitter:description" content="Catálogo de anime en español latino: series y películas en HD. Entra al catálogo y encuentra tu anime favorito." />
-    <meta name="twitter:image" content="https://mundootakulatino.vercel.app/ico/logo.png" />
+    /* Popular chips */
+    .popular-section { margin-top: var(--space-2xl); }
+    .popular-section h2 {
+      font-size: 1.3rem; font-weight: 800; margin: 0 0 var(--space-lg);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+    .chip-link {
+      text-decoration: none; color: var(--text-primary);
+      padding: 10px 18px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 0.9rem;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle);
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+    .chip-link:hover {
+      background: rgba(255,92,173,0.1); border-color: var(--accent-primary);
+      color: var(--accent-primary); transform: translateY(-2px);
+    }
 
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Ver Anime Online en Español Latino","url":"https://mundootakulatino.vercel.app/public/html/ver-anime-espanol-latino.html","inLanguage":"es","isPartOf":{"@type":"WebSite","name":"Mundo Otaku Latino","url":"https://mundootakulatino.vercel.app/"}}</script>
+    /* A-Z catalog */
+    .az-section { margin-top: var(--space-2xl); }
+    .az-section h2 { font-size: 1.3rem; font-weight: 800; margin: 0 0 var(--space-sm); }
+    .az-section > p { color: var(--text-muted); font-size: 0.9rem; margin: 0 0 var(--space-lg); line-height: 1.6; }
+    .az-grid {
+      display: grid; gap: var(--space-sm);
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .az-link {
+      display: block; text-decoration: none; color: var(--text-primary);
+      padding: 12px 16px; border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle);
+      font-weight: 600; font-size: 0.9rem;
+      transition: all var(--duration-fast) var(--ease-out);
+    }
+    .az-link:hover {
+      background: rgba(255,92,173,0.08); border-color: var(--accent-primary);
+      color: var(--accent-primary); transform: translateX(4px);
+    }
 
-    <link rel="icon" type="image/png" href="../../ico/logo.png" />
-
-    <style>
-      :root { --bg1:#0f0f23; --bg2:#2d1b69; --card: rgba(255,255,255,0.06); --border: rgba(255,255,255,0.12); --text:#fff; --muted:#c9c9c9; --accent:#ff5cad; --accent2:#ff8a80; }
-      * { box-sizing: border-box; }
-      html, body { height: 100%; }
-      body {
-        margin: 0;
-        color: var(--text);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-        background:
-          radial-gradient(1200px 600px at 20% 20%, rgba(255,92,173,0.12), transparent 40%),
-          radial-gradient(900px 500px at 80% 0%, rgba(255,138,128,0.12), transparent 45%),
-          linear-gradient(135deg,var(--bg1),var(--bg2));
-      }
-      .wrap { max-width: 1050px; margin: 0 auto; padding: 24px 16px 48px; }
-      .hero {
-        margin-top: 16px;
-        border-radius: 24px;
-        background: var(--card);
-        border: 1px solid var(--border);
-        box-shadow: 0 20px 60px rgba(0,0,0,0.45);
-        overflow: hidden;
-        position: relative;
-      }
-      .hero::before {
-        content: "";
-        position: absolute;
-        inset: -40%;
-        filter: blur(40px);
-        background: conic-gradient(from 180deg at 50% 50%, rgba(255,92,173,0.18), rgba(255,138,128,0.14), rgba(255,92,173,0.22), rgba(255,138,128,0.18));
-      }
-      .hero-inner { position: relative; padding: 28px 18px; display: grid; gap: 12px; }
-      .brand { display:flex; align-items:center; gap:10px; font-weight: 800; opacity: 0.95; }
-      .brand img { width: 28px; height: 28px; }
-      h1 {
-        margin: 0;
-        font-size: clamp(1.7rem, 4.6vw, 2.4rem);
-        letter-spacing: -0.6px;
-        line-height: 1.1;
-      }
-      .sub { margin: 0; color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
-      .cta-row { display:flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 16px;
-        border-radius: 999px;
-        background: linear-gradient(45deg,var(--accent),var(--accent2));
-        color: #000;
-        text-decoration: none;
-        font-weight: 800;
-      }
-      .btn.secondary {
-        background: rgba(255,255,255,0.08);
-        color: #fff;
-        border: 1px solid var(--border);
-      }
-      .grid { display: grid; gap: 14px; margin-top: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-      .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
-      .card h2 { margin: 0 0 8px; font-size: 1.1rem; }
-      .card p { margin: 0; color: var(--muted); line-height: 1.5; }
-      .popular { margin-top: 18px; }
-      .popular h2 { margin: 0 0 10px; font-size: 1.1rem; }
-      .chips { display:flex; flex-wrap: wrap; gap: 8px; }
-      .chip { text-decoration:none; color:#fff; border:1px solid var(--border); background: rgba(255,255,255,0.06); padding: 8px 10px; border-radius: 999px; font-weight: 700; }
-      .az { margin-top: 18px; }
-      .az h2 { margin: 0 0 10px; font-size: 1.1rem; }
-      .az-sub { margin: 0 0 12px; color: var(--muted); line-height: 1.5; }
-      .az-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-      .az-link { display:block; text-decoration:none; color:#fff; border:1px solid var(--border); background: rgba(255,255,255,0.05); padding: 10px 12px; border-radius: 12px; font-weight: 750; }
-      .az-link:hover { background: rgba(255,255,255,0.08); }
-      footer { margin-top: 22px; color: var(--muted); font-size: 0.95rem; }
-      footer a { color: #fff; }
-    </style>
-  </head>
-  <body>
-    <div class="wrap">
-      <section class="hero">
-        <div class="hero-inner">
-          <div class="brand">
-            <img src="../../ico/logo.png" alt="Mundo Otaku Latino" />
-            <div>Mundo Otaku Latino</div>
-          </div>
-          <h1>Ver Anime Online en Español Latino</h1>
-          <p class="sub">Explora un catálogo actualizado de series y películas de anime. Entra al catálogo y busca por nombre para encontrar tu anime favorito.</p>
-          <div class="cta-row">
-            <a class="btn" href="./catalogo.html">Entrar al catálogo</a>
-            <a class="btn secondary" href="../../index.html">Volver al inicio</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="grid" aria-label="Información">
-        <div class="card">
-          <h2>Catálogo actualizado</h2>
-          <p>Busca por nombre y encuentra rápidamente series y películas. Ideal para los que buscan anime en español latino.</p>
-        </div>
-        <div class="card">
-          <h2>Enlaces directos</h2>
-          <p>Accede a páginas dedicadas por anime para navegar temporadas, episodios y especiales con mejor SEO y orden.</p>
-        </div>
-        <div class="card">
-          <h2>Recomendados</h2>
-          <p>Explora animes populares del catálogo y descubre nuevos títulos para ver en tu tiempo libre.</p>
-        </div>
-      </section>
-
-      <section class="popular" aria-label="Animes populares">
-        <h2>Animes populares</h2>
-        <div class="chips">
-          <a class="chip" href="../anime/one-piece/one-piece.html">One Piece</a>
-          <a class="chip" href="../anime/naruto/naruto.html">Naruto</a>
-          <a class="chip" href="../anime/jujutsu-kaisen/jujutsu-kaisen.html">Jujutsu Kaisen</a>
-          <a class="chip" href="../anime/demon-slayer/demon-slayer.html">Demon Slayer</a>
-          <a class="chip" href="../anime/attack-on-titan/attack-on-titan.html">Attack on Titan</a>
-          <a class="chip" href="../anime/dragon-ball/dragon-ball.html">Dragon Ball</a>
-        </div>
-      </section>
-
-      <section class="az" aria-label="Catálogo completo A a Z">
-        <h2>Catálogo completo (A–Z)</h2>
-        <p class="az-sub">Explora todos los animes disponibles. Esta lista se genera desde el catálogo y crea enlaces internos directos a cada anime.</p>
-        <div id="az-grid" class="az-grid"></div>
-      </section>
-
-      <footer>
-        <div>Consejo: si buscas un anime por nombre, entra al <a href="./catalogo.html">Catálogo</a> y usa el buscador.</div>
-      </footer>
+    /* Page footer tip */
+    .page-tip {
+      margin-top: var(--space-2xl); padding: var(--space-lg);
+      background: var(--bg-card); border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle); text-align: center;
+    }
+    .page-tip a { color: var(--accent-primary); font-weight: 600; }
+    .page-tip a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="../../index.html" class="navbar__logo">
+        <img src="../../ico/logo.png" alt="Logo">
+        <span>Mundo Otaku Latino</span>
+      </a>
+      <div class="navbar__nav" id="navMenu">
+        <a href="../../index.html" class="navbar__link">Inicio</a>
+        <a href="./catalogo.html" class="navbar__link">Catálogo</a>
+        <a href="./ver-anime-espanol-latino.html" class="navbar__link active">Anime Latino</a>
+        <a href="https://exe.io/ANIMETV" target="_blank" class="navbar__link">APK</a>
+      </div>
+      <button class="navbar__menu-btn" id="menuBtn" aria-label="Abrir menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
     </div>
+  </nav>
 
-    <script>
-      (async () => {
-        const target = document.getElementById('az-grid');
-        if (!target) return;
+  <main class="container" style="padding-top: var(--space-xl);">
+    <!-- ═══ SEO HERO ═══ -->
+    <section class="seo-hero">
+      <div class="seo-hero__card">
+        <div class="seo-hero__inner">
+          <div class="seo-hero__brand">
+            <img src="../../ico/logo.png" alt="Mundo Otaku Latino">
+            <span>Mundo Otaku Latino</span>
+          </div>
+          <h1 class="seo-hero__title">Ver Anime Online en <span>Español Latino</span></h1>
+          <p class="seo-hero__desc">Explora un catálogo actualizado de series y películas de anime. Entra al catálogo y busca por nombre para encontrar tu anime favorito. Disfruta de contenido en HD con opciones de audio latino y subtitulado.</p>
+          <div class="seo-hero__actions">
+            <a class="btn btn--primary" href="./catalogo.html">Entrar al Catálogo</a>
+            <a class="btn btn--secondary" href="../../index.html">Volver al Inicio</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        try {
-          const res = await fetch('../../assets/js/catalogo.js', { cache: 'force-cache' });
-          if (!res.ok) throw new Error(`No se pudo cargar catalogo.js (${res.status})`);
-          const jsText = await res.text();
+    <!-- ═══ INFO GRID ═══ -->
+    <section class="info-grid" aria-label="Información">
+      <div class="info-card reveal">
+        <h2>Catálogo Actualizado</h2>
+        <p>Busca por nombre y encuentra rápidamente series y películas. Ideal para los que buscan anime en español latino.</p>
+      </div>
+      <div class="info-card reveal reveal-delay-1">
+        <h2>Enlaces Directos</h2>
+        <p>Accede a páginas dedicadas por anime para navegar temporadas, episodios y especiales con mejor SEO y orden.</p>
+      </div>
+      <div class="info-card reveal reveal-delay-2">
+        <h2>Recomendados</h2>
+        <p>Explora animes populares del catálogo y descubre nuevos títulos para ver en tu tiempo libre.</p>
+      </div>
+    </section>
 
-          const items = [];
-          const re = /\{[^}]*?title\s*:\s*'([^']*)'[^}]*?title2\s*:\s*'([^']*)'[^}]*?href\s*:\s*'([^']*)'[^}]*?\}/g;
-          let m;
-          while ((m = re.exec(jsText)) !== null) {
-            const title = (m[1] || '').trim();
-            const title2 = (m[2] || '').trim();
-            const href = (m[3] || '').trim();
-            if (!href) continue;
-            const name = `${title} ${title2}`.replace(/\s+/g, ' ').trim();
-            if (!name) continue;
-            items.push({ name, href });
-          }
+    <!-- ═══ POPULAR ANIMES ═══ -->
+    <section class="popular-section" aria-label="Animes populares">
+      <h2>Animes Populares</h2>
+      <div class="chips">
+        <a class="chip-link" href="../anime/one-piece/one-piece.html">One Piece</a>
+        <a class="chip-link" href="../anime/naruto/naruto.html">Naruto</a>
+        <a class="chip-link" href="../anime/jujutsu-kaisen/jujutsu-kaisen.html">Jujutsu Kaisen</a>
+        <a class="chip-link" href="../anime/demon-slayer/demon-slayer.html">Demon Slayer</a>
+        <a class="chip-link" href="../anime/attack-on-titan/attack-on-titan.html">Attack on Titan</a>
+        <a class="chip-link" href="../anime/dragon-ball/dragon-ball.html">Dragon Ball</a>
+        <a class="chip-link" href="../anime/solo-leveling/solo-leveling.html">Solo Leveling</a>
+        <a class="chip-link" href="../anime/chainsaw-man/chainsaw-man.html">Chainsaw Man</a>
+      </div>
+    </section>
 
-          const uniqueByHref = new Map();
-          for (const it of items) {
-            if (!uniqueByHref.has(it.href)) uniqueByHref.set(it.href, it);
-          }
+    <!-- ═══ A-Z CATALOG ═══ -->
+    <section class="az-section" aria-label="Catálogo completo A a Z">
+      <h2>Catálogo Completo (A–Z)</h2>
+      <p>Explora todos los animes disponibles. Esta lista se genera desde el catálogo y crea enlaces internos directos a cada anime.</p>
+      <div id="az-grid" class="az-grid"></div>
+    </section>
 
-          const ordered = [...uniqueByHref.values()].sort((a, b) => a.name.localeCompare(b.name, 'es'));
-          const frag = document.createDocumentFragment();
+    <!-- ═══ TIP ═══ -->
+    <div class="page-tip">
+      <p>Consejo: si buscas un anime por nombre, entra al <a href="./catalogo.html">Catálogo</a> y usa el buscador.</p>
+    </div>
+  </main>
 
-          for (const it of ordered) {
-            const a = document.createElement('a');
-            a.className = 'az-link';
-            a.href = it.href;
-            a.textContent = it.name;
-            frag.appendChild(a);
-          }
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom" style="border-top: none; padding-top: 0;">
+        <p class="footer__copyright">&copy; 2025 Mundo Otaku Latino. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
 
-          target.appendChild(frag);
-        } catch (e) {
-          target.innerHTML = '<div style="color: var(--muted)">No se pudo cargar la lista del catálogo en este momento. Entra al <a href="./catalogo.html" style="color:#fff">Catálogo</a>.</div>';
+  <!-- ═══ SCRIPTS ═══ -->
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 30));
+
+    // Mobile menu
+    document.getElementById('menuBtn')?.addEventListener('click', () => {
+      document.getElementById('navMenu')?.classList.toggle('active');
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // A-Z dynamic catalog
+    (async () => {
+      const target = document.getElementById('az-grid');
+      if (!target) return;
+      try {
+        const res = await fetch('../../assets/js/catalogo.js', { cache: 'force-cache' });
+        if (!res.ok) throw new Error(`No se pudo cargar catalogo.js (${res.status})`);
+        const jsText = await res.text();
+        const items = [];
+        const re = /\{[^}]*?title\s*:\s*'([^']*)'[^}]*?title2\s*:\s*'([^']*)'[^}]*?href\s*:\s*'([^']*)'[^}]*?\}/g;
+        let m;
+        while ((m = re.exec(jsText)) !== null) {
+          const name = `${(m[1]||'').trim()} ${(m[2]||'').trim()}`.replace(/\s+/g, ' ').trim();
+          const href = (m[3]||'').trim();
+          if (name && href) items.push({ name, href });
         }
-      })();
-    </script>
-    <script src="../assets/js/main.js"></script>
-  </body>
+        const unique = [...new Map(items.map(i => [i.href, i])).values()]
+          .sort((a, b) => a.name.localeCompare(b.name, 'es'));
+        const frag = document.createDocumentFragment();
+        for (const it of unique) {
+          const a = document.createElement('a');
+          a.className = 'az-link';
+          a.href = it.href;
+          a.textContent = it.name;
+          frag.appendChild(a);
+        }
+        target.appendChild(frag);
+      } catch (e) {
+        target.innerHTML = '<div style="color:var(--text-muted)">No se pudo cargar la lista. Entra al <a href="./catalogo.html" style="color:var(--accent-primary)">Catálogo</a>.</div>';
+      }
+    })();
+  </script>
+
+  <!-- Ads: Monetag zones injected via ads.js -->
+  <script src="../../assets/js/ads.js" defer></script>
+</body>
 </html>
