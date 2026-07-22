@@ -9,27 +9,201 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Descargas – Dragon Ball Super</title>
-<link rel="icon" href="../../../ico/logo.webp" type="image/png" sizes="32x32" />
-  <link rel="shortcut icon" href="../../../ico/logo.webp" type="image/png" />
+  <link rel="icon" href="../../../ico/logo.webp" type="image/webp" sizes="32x32" />
+  <link rel="shortcut icon" href="../../../ico/logo.webp" type="image/webp" />
   <link rel="apple-touch-icon" href="../../../ico/logo.webp" />
+  <link rel="stylesheet" href="../../../css/design-system.css">
+
   <style>
-    .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
-    .header-space { margin-top: 8px; }
-    .back-btn { display:inline-block; margin:12px 0; padding:10px 16px; background:#6c63ff; color:#fff; border-radius:8px; text-decoration:none; }
-    .lang-toggle { display:flex; gap:8px; margin:12px 0 16px; }
-    .lang-toggle button { padding:10px 14px; border-radius:8px; border:none; cursor:pointer; background:#2c2c2c; color:#ddd; }
-    .lang-toggle button.active { background:#6c63ff; color:#fff; }
-    .download-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; }
-    .card { background: rgba(255,255,255,0.04); border-radius:10px; padding:12px; }
-    .card h4 { margin:0 0 8px 0; }
-    .actions { display:flex; gap:10px; align-items:center; }
-    .btn { display:inline-block; padding:8px 12px; border-radius:8px; text-decoration:none; }
-    .btn-download { background:#27ae60; color:#fff; }
-    .btn-copy { background:#111; color:#fff; }
-    .section { display:none; }
-    .section.active { display:block; }
-    @media (max-width:768px){ .download-grid { grid-template-columns: 1fr; } }
-    /* Footer nuevo */
+    /* ═══════════════════════════════════════════
+       PREMIUM DOWNLOAD PAGE — GLASSMORPHISM
+    ═══════════════════════════════════════════ */
+    .dl-hero {
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+      background: linear-gradient(135deg, rgba(108,99,255,0.15) 0%, rgba(39,174,96,0.1) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-top: 4rem;
+    }
+    .dl-hero__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: rgba(108,99,255,0.2);
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 12px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    .dl-hero__back:hover {
+      background: rgba(108,99,255,0.4);
+      transform: translateY(-2px);
+    }
+    .dl-hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      margin: 0 0 0.5rem;
+      background: linear-gradient(135deg, #fff 0%, #a29bfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .dl-hero p {
+      color: rgba(255,255,255,0.7);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    /* Language Tabs */
+    .dl-tabs {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      flex-wrap: wrap;
+    }
+    .dl-tabs button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: 2px solid rgba(108,99,255,0.3);
+      border-radius: 14px;
+      background: rgba(108,99,255,0.08);
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    .dl-tabs button:hover {
+      border-color: rgba(108,99,255,0.6);
+      background: rgba(108,99,255,0.15);
+      color: #fff;
+    }
+    .dl-tabs button.active {
+      background: linear-gradient(135deg, #6c63ff 0%, #5a4fff 100%);
+      border-color: #6c63ff;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+    }
+    .lang-flag {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    /* Download Grid */
+    .dl-section { display: none; padding: 0 1rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .dl-section.active { display: block; }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    /* Server Card — Glassmorphism */
+    .dl-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .dl-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6c63ff, #27ae60);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .dl-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(108,99,255,0.3);
+      box-shadow: 0 8px 32px rgba(108,99,255,0.15);
+    }
+    .dl-card:hover::before {
+      opacity: 1;
+    }
+    .dl-card__header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .dl-card__logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: rgba(255,255,255,0.05);
+      padding: 2px;
+    }
+    .dl-card__name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #fff;
+    }
+    .dl-card__actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+      flex: 1;
+      justify-content: center;
+    }
+    .dl-btn svg { flex-shrink: 0; }
+    .dl-btn--download {
+      background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(39,174,96,0.3);
+    }
+    .dl-btn--download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(39,174,96,0.4);
+    }
+    .dl-btn--copy {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .dl-btn--copy:hover {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+    .dl-btn--copy.copied {
+      background: rgba(39,174,96,0.2);
+      border-color: rgba(39,174,96,0.4);
+      color: #2ecc71;
+    }
+
+    /* Footer */
     .footer { margin-top: 28px; padding: 16px 0; background: rgba(255,255,255,0.04); border-top: 1px solid rgba(255,255,255,0.08); }
     .footer .footer-content { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .footer .footer-section h3 { margin: 0 0 8px; }
@@ -46,42 +220,58 @@
     .footer .social-item span { line-height: 1; }
     .footer .footer-text { text-align: center; margin-top: 12px; opacity: 0.8; }
     @media (max-width:768px){ .footer .footer-content { grid-template-columns: 1fr; } }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .dl-grid { grid-template-columns: 1fr; }
+      .dl-card__actions { flex-direction: column; }
+    }
   </style>
+
   <script>
-    function setActiveLanguage(lang){
-      document.querySelectorAll('.lang-toggle button').forEach(b=>{
-        b.classList.toggle('active', b.dataset.lang===lang);
+    function setActiveLanguage(lang) {
+      document.querySelectorAll('.dl-tabs button').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
       });
-      document.querySelectorAll('.section').forEach(s=>{
-        s.classList.toggle('active', s.dataset.lang===lang);
+      document.querySelectorAll('.dl-section').forEach(s => {
+        s.classList.toggle('active', s.dataset.lang === lang);
       });
     }
-    function initFromQuery(){
+    function initFromQuery() {
       const params = new URLSearchParams(window.location.search);
       let lang = params.get('lang') || 'lat';
-      if (!['lat','sub'].includes(lang)) { lang = 'lat'; }
+      if (!['lat','sub','esp'].includes(lang)) { lang = 'lat'; }
       setActiveLanguage(lang);
     }
-    function copyHref(el){
-      const href = el.getAttribute('href');
-      navigator.clipboard.writeText(href).then(()=>{
-        el.textContent = 'Copiado';
-        setTimeout(()=>{ el.textContent = 'Copiar link'; }, 1500);
+    function copyLink(btn, url) {
+      navigator.clipboard.writeText(url).then(() => {
+        btn.classList.add('copied');
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copiado!';
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.classList.remove('copied');
+        }, 2000);
+      }).catch(() => {
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = 'Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
       });
     }
     document.addEventListener('DOMContentLoaded', initFromQuery);
   </script>
-  <style>
-    .header + main.container { padding-top: 6rem; }
-  </style>
-  <link rel="stylesheet" href="../../../css/design-system.css">
-  <link rel="icon" type="image/png" href="../../../ico/logo.webp">
 </head>
 <body>
   <nav class="navbar" id="navbar">
     <div class="navbar__inner">
       <a href="../../index.html" class="navbar__logo">
-        <img src="../../ico/logo.webp" alt="Logo">
+        <img src="../../../ico/logo.webp" alt="Logo">
         <span>Mundo Otaku Latino</span>
       </a>
       <div class="navbar__nav" id="navMenu">
@@ -96,107 +286,208 @@
     </div>
   </nav>
 
-  <main class="container">
-    <a class="back-btn" href="./castillo-infinito.html">◄ Volver al episodio</a>
-    <h1>Descargas – Dragon Ball super</h1>
-    <p>Elige idioma y servidor. Todos los enlaces pasan por el acortador exe.io para protegerlos.</p>
+  <div class="dl-hero">
+    <a class="dl-hero__back" href="./castillo-infinito.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      ◄ Volver al episodio
+    </a>
+    <h1>Descargas – Dragon Ball Super</h1>
+    <p>11 servidor(es) disponible(s) — Elige idioma y servidor de tu preferencia</p>
+  </div>
 
-    <div class="lang-toggle" role="tablist" aria-label="Idiomas">
-      <button role="tab" class="active" data-lang="lat" onclick="setActiveLanguage('lat')">Latino</button>
-      <button role="tab" data-lang="sub" onclick="setActiveLanguage('sub')">Sub Español</button>
-    </div>
+  <div class="dl-tabs" role="tablist" aria-label="Idiomas">
+      <button role="tab" class="active" data-lang="lat" onclick="setActiveLanguage('lat')">
+        <img src="../../../ico/LAT.webp" alt="" class="lang-flag"> Latino
+      </button>
+      <button role="tab" class="" data-lang="sub" onclick="setActiveLanguage('sub')">
+        <img src="../../../ico/SUB.webp" alt="" class="lang-flag"> Sub Español
+      </button>
+  </div>
 
-    <!-- Latino -->
-    <section class="section active" data-lang="lat" aria-label="Descargas Latino">
-      <div class="download-grid">
-        <div class="card">
-          <h4>Terabox</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/castilloterasSONY2025">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/castilloterasSONY2025" onclick="copyHref(this); return false;">Copiar link</a>
+    <section class="dl-section active" data-lang="lat" aria-label="Descargas Latino">
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/default.webp" alt="Terabox" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Terabox</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/castilloterasSONY2025" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/castilloterasSONY2025')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mdy48tn97.com/f/xw90zpw7alo9x3r?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mdy48tn97.com/f/xw90zpw7alo9x3r?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mdy48tn97.com/f/xw90zpw7alo9x3r?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mdy48tn97.com/f/xw90zpw7alo9x3r?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/e/88MRpkp3a9iobp7/castillo_infinito2025_SONY_FULL_HD.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/e/88MRpkp3a9iobp7/castillo_infinito2025_SONY_FULL_HD.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/e/88MRpkp3a9iobp7/castillo_infinito2025_SONY_FULL_HD.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/e/88MRpkp3a9iobp7/castillo_infinito2025_SONY_FULL_HD.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>StreamWish</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://hglink.to/e/x6towvxdhc9h">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://hglink.to/e/x6towvxdhc9h" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/STREAMWISH.webp" alt="StreamWish" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">StreamWish</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://hglink.to/e/x6towvxdhc9h" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://hglink.to/e/x6towvxdhc9h')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>EarnVids</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://dintezuvio.com/download/n6e202wkatgx">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://dintezuvio.com/download/n6e202wkatgx" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/earnvids.webp" alt="EarnVids" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">EarnVids</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://dintezuvio.com/download/n6e202wkatgx" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://dintezuvio.com/download/n6e202wkatgx')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>MediaFire</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/castimedia2025SONYFULLHD">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/castimedia2025SONYFULLHD" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mediafire.webp" alt="MediaFire" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">MediaFire</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/castimedia2025SONYFULLHD" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/castimedia2025SONYFULLHD')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Dropbox</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/castidrop2025SONYFULLHD">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/castidrop2025SONYFULLHD" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/default.webp" alt="Dropbox" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Dropbox</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/castidrop2025SONYFULLHD" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/castidrop2025SONYFULLHD')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
       </div>
     </section>
-
-
-    <!-- Sub Español -->
-    <section class="section" data-lang="sub" aria-label="Descargas Sub Español">
-      <div class="download-grid">
-        <div class="card">
-          <h4>Netu (HQQ)</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://hqq.ac/e/ZkZJQyt6MWtyNC9qWlR3dTBjdnl4QT09">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://hqq.ac/e/ZkZJQyt6MWtyNC9qWlR3dTBjdnl4QT09" onclick="copyHref(this); return false;">Copiar link</a>
+    <section class="dl-section" data-lang="sub" aria-label="Descargas Sub Español">
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/default.webp" alt="Netu (HQQ)" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Netu (HQQ)</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://hqq.ac/e/ZkZJQyt6MWtyNC9qWlR3dTBjdnl4QT09" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://hqq.ac/e/ZkZJQyt6MWtyNC9qWlR3dTBjdnl4QT09')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Terabox</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/CASTISUBTERA">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/CASTISUBTERA" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/default.webp" alt="Terabox" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Terabox</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/CASTISUBTERA" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/CASTISUBTERA')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>MediaFire</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/castimedia2025SONYFULLHD">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/castimedia2025SONYFULLHD" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mediafire.webp" alt="MediaFire" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">MediaFire</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/castimedia2025SONYFULLHD" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/castimedia2025SONYFULLHD')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Dropbox</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/castidrop2025SONYFULLHD">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/castidrop2025SONYFULLHD" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/default.webp" alt="Dropbox" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Dropbox</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/castidrop2025SONYFULLHD" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/castidrop2025SONYFULLHD')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
       </div>
     </section>
-
-  </main>
 
   <footer class="footer">
     <div class="container">
@@ -205,12 +496,12 @@
           <div class="footer__brand">Mundo Otaku Latino</div>
           <p class="footer__desc">Tu plataforma favorita para ver anime en español latino. +35 series y películas en HD, totalmente gratis.</p>
           <div class="footer__socials" style="margin-top:var(--space-md);">
-            <a class="footer__social" href="https://t.me/Mundoootakulatino" target="_blank" rel="noopener" title="Telegram"><img src="../../ico/telegram.webp" alt="Telegram"></a>
-            <a class="footer__social" href="https://www.facebook.com/STUDIOOTAKU01" target="_blank" rel="noopener" title="Facebook"><img src="../../ico/facebook.webp" alt="Facebook"></a>
-            <a class="footer__social" href="https://www.tiktok.com/@studiootaku01" target="_blank" rel="noopener" title="TikTok"><img src="../../ico/TIKTOK.webp" alt="TikTok"></a>
-            <a class="footer__social" href="https://www.instagram.com/studiootaku01" target="_blank" rel="noopener" title="Instagram"><img src="../../ico/INSTAGRAM.webp" alt="Instagram"></a>
-            <a class="footer__social" href="https://www.youtube.com/@STUDIOOTAKU1" target="_blank" rel="noopener" title="YouTube"><img src="../../ico/youtube.webp" alt="YouTube"></a>
-            <a class="footer__social" href="https://github.com/studioanime977" target="_blank" rel="noopener" title="GitHub"><img src="../../ico/GUITHUP.webp" alt="GitHub"></a>
+            <a class="footer__social" href="https://t.me/Mundoootakulatino" target="_blank" rel="noopener" title="Telegram"><img src="../../../ico/telegram.webp" alt="Telegram"></a>
+            <a class="footer__social" href="https://www.facebook.com/STUDIOOTAKU01" target="_blank" rel="noopener" title="Facebook"><img src="../../../ico/facebook.webp" alt="Facebook"></a>
+            <a class="footer__social" href="https://www.tiktok.com/@studiootaku01" target="_blank" rel="noopener" title="TikTok"><img src="../../../ico/TIKTOK.webp" alt="TikTok"></a>
+            <a class="footer__social" href="https://www.instagram.com/studiootaku01" target="_blank" rel="noopener" title="Instagram"><img src="../../../ico/INSTAGRAM.webp" alt="Instagram"></a>
+            <a class="footer__social" href="https://www.youtube.com/@STUDIOOTAKU1" target="_blank" rel="noopener" title="YouTube"><img src="../../../ico/youtube.webp" alt="YouTube"></a>
+            <a class="footer__social" href="https://github.com/studioanime977" target="_blank" rel="noopener" title="GitHub"><img src="../../../ico/GUITHUP.webp" alt="GitHub"></a>
           </div>
         </div>
         <div>
@@ -244,163 +535,12 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <span class="footer__copyright">© 2025 Mundo Otaku Latino — StudioOtaku. Todos los derechos reservados.</span>
+        <span class="footer__copyright">&copy; 2025 Mundo Otaku Latino — StudioOtaku. Todos los derechos reservados.</span>
         <span class="footer__copyright">Hecho con ❤️ para la comunidad otaku</span>
       </div>
     </div>
   </footer>
 
-  <script>
-    // Permite abrir esta página con ?lang=lat|es|sub desde el episodio
-  </script>
-  
-<script src="../../../assets/js/ads.js"></script>
-<!-- OLD LINKS PRESERVED:
-https://exe.io/ANIMETV
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/1nodgg07tew9o6?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/k0evgj0za7lglm?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/mkzjrddxc6p10d?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8lj9d4lqhnmdxr?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq1rnvntmkd68?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8lj9d4vdtdejd8?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/xw916ov1tk4x1g?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/z1j90pe3bgvx89g?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/wlw9rnrrtx8vmx?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjdm4434uxnw3k?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/xw916oqkf8zk63?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/9wx40nq7cglrxm?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/jdkvgd0rix7141?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/q1d7r1nlhxk6xr4?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/7kj46kewa63w16?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d9ozde1c973lg?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/67rwg71vs36wdx?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/q1d7r109i8egdn?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq1rkwnhq8vjkm?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/67rwg7ngij918e?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/xw916pe1ixlnw4?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/xw916p1mhw6m8x?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/67rwg3odbw9n8j?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d9oz4pvfq4ddk7?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/jdkvg4plbpgxr7?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/mkzjr48wtgj930?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l79vrg96sq8m9p?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkrow4rdc7dol0q?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/03z4wojkcj679j?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj60qn9oimw3l6?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/67rwg3q9bx77ml?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/mkzjr4dwcxvmq4d?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj60qnjdaw91xe?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qoxrr3up9rv0?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq1rvercgzj0k?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qoxr1lhrp3j8?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qoxrx3uvrg0v?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj60qnqxa90gxg?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/nln8rgjdhx638?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjdmx4qliqkk1k?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/wlw9r844fojm89?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d9oz43du8qlmr?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d9oz40vhqrejz3?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjdmx4wdi6n7ze?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/r60v4g10bv0jo7?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/xw916pm7i4x9dr?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjdmx48mh9vde1?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkrow4nwak0o4n?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qox1ooirrken?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l79vrzjkhvwz6e?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/03z4wlm4ukgjr3?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq1re68tk9nm9?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/7kj46d3vsjvlpx?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjdmxldwbk978l?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/67rwg6rgcpg87r?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/k0evrxw3i0koqd?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/elzrj763i3qgeg?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l79vrz78bm4r8n?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qox16xfrdov?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d9ozx43iqr64oz?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/r60v4qq8tnzxe0?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/wlw9reoou7m9gk?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/9wx4070zi33j1v4?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzdrerjf7e0mp?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq1reo9cpk9xg?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/03z4wxl7t88g96?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/elzrj7mxcqqwjj3?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/1nodjq3riwvlez?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qox1dnb4ln48?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l79vrzk1i8k1q4?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/k0evrxzot717x3?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/1nodjqe9ske993v?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/jdkvg1opc3qj37?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/z1j90e3wcevn13?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/7kj46dzpiprvkg?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/xw916rzgb8en0?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/1nodj8d9hoqvl8?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/7kj46841sd4ovp4?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjdmx1gkuqplkp?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d9oz8rlczlz0l?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/z1j90rjxtj8prm?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/r60v430dav4rmm0?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qox839amwk96q?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzdr391hl6xg0z?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/9wx408n4smm90o?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjdmx1nluordnv?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/r60v436jbv8x47m?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/67rwg470svjwk8?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjdmx14wcvk9xm?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjdmx1l3s81gzz?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkrowll3ae8kl7?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/1nodj8joh4n1kg?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/1nodj8jqtopezv?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/jdkvgm7mf79llo0?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/z1j90r7jijvrk3?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/k0evr39js14kr?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d9ozzowa3ro4n?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/k0evrrl7i3o9vj7?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/7kj466qdblg1ew?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkrowlzkf6prjo?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d9oz83ru8ej71?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/jdkvgmx9sw3lvl?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkrowl7vuxr4m9?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/7kj468x9ipvzkz?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/q1d7rqkgsmgjl?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/wlw9roqzij4k9z?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/elzrjwoeazp9g0?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjdmxxmxtr8mrj?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/wlw9rn0xa008e3m?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/elzrjn9kt8pk9e?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzdr7mztd1klr?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8lj9d46eclln1q?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/mkzjrdlmunex9n?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/03z4wve9azpr9d?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/03z4wv0ga0n8wn?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/7kj46ropbdqk6o?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qoxnzec9ro1r?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/mkzjrk91ienedj?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/elzrjlxzbmlnnq?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzdrwnvfp473g?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/1nodjnombkqxo06?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzdrw4jbllvvdw?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8lj9dl1dtjlere?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/nln8rlgxunl4px?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzdrwg4flqle69?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/xw916wvgsqmo3z?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/jdkvgdmwfp9p80?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzdrwrkclkdrw7?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/jdkvgdegt79ovwg?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l79vr7d9f9djg1?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkrowkpou1ez08?download
-https://exe.io/ANIMETV
-https://exe.io/ANIMETV
-https://t.me/Mundoootakulatino
-https://t.me/qquiCA9FiB41MDkx
-https://rumble.com/c/c-6184817?e9s=src_v1_clr
-https://www.facebook.com/STUDIOOTAKU01
-https://www.facebook.com/groups/723496132540351
-https://www.facebook.com/groups/1071796301003086
-https://www.tiktok.com/@studiootaku01
-https://www.instagram.com/studiootaku01
-https://github.com/studioanime977
-https://www.youtube.com/@STUDIOOTAKU1
-https://chat.whatsapp.com/LgQP3YXx2eS2XRav5ashRm
--->
+  <script src="../../../assets/js/ads.js"></script>
 </body>
 </html>

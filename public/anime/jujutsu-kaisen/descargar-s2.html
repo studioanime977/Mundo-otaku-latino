@@ -9,27 +9,201 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Descargas – Jujutsu Kaisen Temporada 2</title>
-<link rel="icon" href="../../../ico/logo.webp" type="image/png" sizes="32x32" />
-  <link rel="shortcut icon" href="../../../ico/logo.webp" type="image/png" />
+  <link rel="icon" href="../../../ico/logo.webp" type="image/webp" sizes="32x32" />
+  <link rel="shortcut icon" href="../../../ico/logo.webp" type="image/webp" />
   <link rel="apple-touch-icon" href="../../../ico/logo.webp" />
+  <link rel="stylesheet" href="../../../css/design-system.css">
+
   <style>
-    .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
-    .header-space { margin-top: 8px; }
-    .back-btn { display:inline-block; margin:12px 0; padding:10px 16px; background:#6c63ff; color:#fff; border-radius:8px; text-decoration:none; }
-    .lang-toggle { display:flex; gap:8px; margin:12px 0 16px; }
-    .lang-toggle button { padding:10px 14px; border-radius:8px; border:none; cursor:pointer; background:#2c2c2c; color:#ddd; }
-    .lang-toggle button.active { background:#6c63ff; color:#fff; }
-    .download-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; }
-    .card { background: rgba(255,255,255,0.04); border-radius:10px; padding:12px; }
-    .card h4 { margin:0 0 8px 0; }
-    .actions { display:flex; gap:10px; align-items:center; }
-    .btn { display:inline-block; padding:8px 12px; border-radius:8px; text-decoration:none; }
-    .btn-download { background:#27ae60; color:#fff; }
-    .btn-copy { background:#111; color:#fff; }
-    .section { display:none; }
-    .section.active { display:block; }
-    @media (max-width:768px){ .download-grid { grid-template-columns: 1fr; } }
-    /* Footer nuevo */
+    /* ═══════════════════════════════════════════
+       PREMIUM DOWNLOAD PAGE — GLASSMORPHISM
+    ═══════════════════════════════════════════ */
+    .dl-hero {
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+      background: linear-gradient(135deg, rgba(108,99,255,0.15) 0%, rgba(39,174,96,0.1) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-top: 4rem;
+    }
+    .dl-hero__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: rgba(108,99,255,0.2);
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 12px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    .dl-hero__back:hover {
+      background: rgba(108,99,255,0.4);
+      transform: translateY(-2px);
+    }
+    .dl-hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      margin: 0 0 0.5rem;
+      background: linear-gradient(135deg, #fff 0%, #a29bfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .dl-hero p {
+      color: rgba(255,255,255,0.7);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    /* Language Tabs */
+    .dl-tabs {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      flex-wrap: wrap;
+    }
+    .dl-tabs button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: 2px solid rgba(108,99,255,0.3);
+      border-radius: 14px;
+      background: rgba(108,99,255,0.08);
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    .dl-tabs button:hover {
+      border-color: rgba(108,99,255,0.6);
+      background: rgba(108,99,255,0.15);
+      color: #fff;
+    }
+    .dl-tabs button.active {
+      background: linear-gradient(135deg, #6c63ff 0%, #5a4fff 100%);
+      border-color: #6c63ff;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+    }
+    .lang-flag {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    /* Download Grid */
+    .dl-section { display: none; padding: 0 1rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .dl-section.active { display: block; }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    /* Server Card — Glassmorphism */
+    .dl-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .dl-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6c63ff, #27ae60);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .dl-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(108,99,255,0.3);
+      box-shadow: 0 8px 32px rgba(108,99,255,0.15);
+    }
+    .dl-card:hover::before {
+      opacity: 1;
+    }
+    .dl-card__header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .dl-card__logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: rgba(255,255,255,0.05);
+      padding: 2px;
+    }
+    .dl-card__name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #fff;
+    }
+    .dl-card__actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+      flex: 1;
+      justify-content: center;
+    }
+    .dl-btn svg { flex-shrink: 0; }
+    .dl-btn--download {
+      background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(39,174,96,0.3);
+    }
+    .dl-btn--download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(39,174,96,0.4);
+    }
+    .dl-btn--copy {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .dl-btn--copy:hover {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+    .dl-btn--copy.copied {
+      background: rgba(39,174,96,0.2);
+      border-color: rgba(39,174,96,0.4);
+      color: #2ecc71;
+    }
+
+    /* Footer */
     .footer { margin-top: 28px; padding: 16px 0; background: rgba(255,255,255,0.04); border-top: 1px solid rgba(255,255,255,0.08); }
     .footer .footer-content { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .footer .footer-section h3 { margin: 0 0 8px; }
@@ -46,42 +220,58 @@
     .footer .social-item span { line-height: 1; }
     .footer .footer-text { text-align: center; margin-top: 12px; opacity: 0.8; }
     @media (max-width:768px){ .footer .footer-content { grid-template-columns: 1fr; } }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .dl-grid { grid-template-columns: 1fr; }
+      .dl-card__actions { flex-direction: column; }
+    }
   </style>
+
   <script>
-    function setActiveLanguage(lang){
-      document.querySelectorAll('.lang-toggle button').forEach(b=>{
-        b.classList.toggle('active', b.dataset.lang===lang);
+    function setActiveLanguage(lang) {
+      document.querySelectorAll('.dl-tabs button').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
       });
-      document.querySelectorAll('.section').forEach(s=>{
-        s.classList.toggle('active', s.dataset.lang===lang);
+      document.querySelectorAll('.dl-section').forEach(s => {
+        s.classList.toggle('active', s.dataset.lang === lang);
       });
     }
-    function initFromQuery(){
+    function initFromQuery() {
       const params = new URLSearchParams(window.location.search);
       let lang = params.get('lang') || 'lat';
-      if (!['lat','sub'].includes(lang)) { lang = 'lat'; }
+      if (!['lat','sub','esp'].includes(lang)) { lang = 'lat'; }
       setActiveLanguage(lang);
     }
-    function copyHref(el){
-      const href = el.getAttribute('href');
-      navigator.clipboard.writeText(href).then(()=>{
-        el.textContent = 'Copiado';
-        setTimeout(()=>{ el.textContent = 'Copiar link'; }, 1500);
+    function copyLink(btn, url) {
+      navigator.clipboard.writeText(url).then(() => {
+        btn.classList.add('copied');
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copiado!';
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.classList.remove('copied');
+        }, 2000);
+      }).catch(() => {
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = 'Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
       });
     }
     document.addEventListener('DOMContentLoaded', initFromQuery);
   </script>
-  <style>
-    .header + main.container { padding-top: 6rem; }
-  </style>
-  <link rel="stylesheet" href="../../../css/design-system.css">
-  <link rel="icon" type="image/png" href="../../../ico/logo.webp">
 </head>
 <body>
   <nav class="navbar" id="navbar">
     <div class="navbar__inner">
       <a href="../../index.html" class="navbar__logo">
-        <img src="../../ico/logo.webp" alt="Logo">
+        <img src="../../../ico/logo.webp" alt="Logo">
         <span>Mundo Otaku Latino</span>
       </a>
       <div class="navbar__nav" id="navMenu">
@@ -96,661 +286,1376 @@
     </div>
   </nav>
 
-  <main class="container">
-    <a class="back-btn" href="./temporada-2.html">◄ Volver al episodio</a>
+  <div class="dl-hero">
+    <a class="dl-hero__back" href="./temporada-2.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      ◄ Volver al episodio
+    </a>
     <h1>Descargas – Jujutsu Kaisen Temporada 2</h1>
-    <p>Elige el episodio y servidor. Todos los enlaces pasan por el acortador exe.io para protegerlos.</p>
+    <p>84 servidor(es) disponible(s) — Elige idioma y servidor de tu preferencia</p>
+  </div>
 
-    <div class="lang-toggle" role="tablist" aria-label="Idiomas">
-      <button role="tab" class="active" data-lang="lat" onclick="setActiveLanguage('lat')">Latino</button>
-      <button role="tab" data-lang="sub" onclick="setActiveLanguage('sub')">Subtitulado</button>
-    </div>
+  <div class="dl-tabs" role="tablist" aria-label="Idiomas">
+      <button role="tab" class="active" data-lang="lat" onclick="setActiveLanguage('lat')">
+        <img src="../../../ico/LAT.webp" alt="" class="lang-flag"> Latino
+      </button>
+      <button role="tab" class="" data-lang="sub" onclick="setActiveLanguage('sub')">
+        <img src="../../../ico/SUB.webp" alt="" class="lang-flag"> Sub Español
+      </button>
+  </div>
 
-    <!-- Latino -->
-    <section class="section active" data-lang="lat" aria-label="Descargas Latino">
-      <div class="download-grid">
-        <!-- Episodio 1 -->
-        <div class="card">
-          <h4>Episodio 1 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qvqw83hjpvoj?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qvqw83hjpvoj?download" onclick="copyHref(this); return false;">Copiar link</a>
+    <section class="dl-section active" data-lang="lat" aria-label="Descargas Latino">
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 1 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 1 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qvqw83hjpvoj?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qvqw83hjpvoj?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 1 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vYrMxPWZMXt4g0a/jujutsusu_S2_E1.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vYrMxPWZMXt4g0a/jujutsusu_S2_E1.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 1 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 1 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vYrMxPWZMXt4g0a/jujutsusu_S2_E1.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vYrMxPWZMXt4g0a/jujutsusu_S2_E1.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 2 -->
-        <div class="card">
-          <h4>Episodio 2 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/1no3owkgs36vej?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/1no3owkgs36vej?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 2 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 2 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/1no3owkgs36vej?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/1no3owkgs36vej?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 2 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/glJDg1lJeAUJbb/jujutsusu_S2_E2.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/glJDg1lJeAUJbb/jujutsusu_S2_E2.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 2 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 2 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/glJDg1lJeAUJbb/jujutsusu_S2_E2.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/glJDg1lJeAUJbb/jujutsusu_S2_E2.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 3 -->
-        <div class="card">
-          <h4>Episodio 3 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkr6dormumw8ww?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkr6dormumw8ww?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 3 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 3 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkr6dormumw8ww?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkr6dormumw8ww?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 3 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ggY74KoWdZS3pQ/jujutsusu_S2_E3.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ggY74KoWdZS3pQ/jujutsusu_S2_E3.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 3 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 3 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ggY74KoWdZS3pQ/jujutsusu_S2_E3.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ggY74KoWdZS3pQ/jujutsusu_S2_E3.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 4 -->
-        <div class="card">
-          <h4>Episodio 4 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g90jrhgdw7rl?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g90jrhgdw7rl?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 4 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 4 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g90jrhgdw7rl?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g90jrhgdw7rl?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 4 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9WJRmVJ6ZKhO9X/jujutsusu_S2_E4.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9WJRmVJ6ZKhO9X/jujutsusu_S2_E4.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 4 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 4 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9WJRmVJ6ZKhO9X/jujutsusu_S2_E4.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9WJRmVJ6ZKhO9X/jujutsusu_S2_E4.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 5 -->
-        <div class="card">
-          <h4>Episodio 5 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g90e3iklo63?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g90e3iklo63?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 5 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 5 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g90e3iklo63?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g90e3iklo63?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 5 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/D90y60wvj9TwkZ/jujutsusu_S2_E5.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/D90y60wvj9TwkZ/jujutsusu_S2_E5.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 5 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 5 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/D90y60wvj9TwkZ/jujutsusu_S2_E5.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/D90y60wvj9TwkZ/jujutsusu_S2_E5.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 6 -->
-        <div class="card">
-          <h4>Episodio 6 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzm9drkb13n48?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzm9drkb13n48?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 6 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 6 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzm9drkb13n48?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzm9drkb13n48?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 6 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/DPdJGbqD4Ackaxr/jujutsusu_S2_E6.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/DPdJGbqD4Ackaxr/jujutsusu_S2_E6.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 6 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 6 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/DPdJGbqD4Ackaxr/jujutsusu_S2_E6.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/DPdJGbqD4Ackaxr/jujutsusu_S2_E6.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 7 -->
-        <div class="card">
-          <h4>Episodio 7 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d96mo66tlroo7?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d96mo66tlroo7?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 7 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 7 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d96mo66tlroo7?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d96mo66tlroo7?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 7 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WgelerBL3YHbjRB/jujutsusu_S2_E7.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WgelerBL3YHbjRB/jujutsusu_S2_E7.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 7 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 7 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WgelerBL3YHbjRB/jujutsusu_S2_E7.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WgelerBL3YHbjRB/jujutsusu_S2_E7.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 8 -->
-        <div class="card">
-          <h4>Episodio 8 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkr6dopji73n8nk?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkr6dopji73n8nk?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 8 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 8 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkr6dopji73n8nk?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/dkr6dopji73n8nk?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 8 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/MkVPP0rG6QHm76r/jujutsusu_S2_E8.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/MkVPP0rG6QHm76r/jujutsusu_S2_E8.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 8 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 8 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/MkVPP0rG6QHm76r/jujutsusu_S2_E8.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/MkVPP0rG6QHm76r/jujutsusu_S2_E8.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 9 -->
-        <div class="card">
-          <h4>Episodio 9 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8ljkq9m7t6d3k0n?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8ljkq9m7t6d3k0n?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 9 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 9 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8ljkq9m7t6d3k0n?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8ljkq9m7t6d3k0n?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 9 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ZV32YWyVjzhqlw6/jujutsusu_S2_E9.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ZV32YWyVjzhqlw6/jujutsusu_S2_E9.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 9 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 9 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ZV32YWyVjzhqlw6/jujutsusu_S2_E9.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ZV32YWyVjzhqlw6/jujutsusu_S2_E9.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 10 -->
-        <div class="card">
-          <h4>Episodio 10 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzmz6o7s6rke6?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzmz6o7s6rke6?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 10 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 10 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzmz6o7s6rke6?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzmz6o7s6rke6?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 10 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/8P0RgqPjkltowoP/jujutsusu_S2_E10.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/8P0RgqPjkltowoP/jujutsusu_S2_E10.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 10 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 10 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/8P0RgqPjkltowoP/jujutsusu_S2_E10.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/8P0RgqPjkltowoP/jujutsusu_S2_E10.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 11 -->
-        <div class="card">
-          <h4>Episodio 11 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjd7d8p7tjx9k1?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjd7d8p7tjx9k1?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 11 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 11 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjd7d8p7tjx9k1?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/gjd7d8p7tjx9k1?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 11 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9y678XGz0mtaKMa/jujutsusu_S2_E11.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9y678XGz0mtaKMa/jujutsusu_S2_E11.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 11 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 11 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9y678XGz0mtaKMa/jujutsusu_S2_E11.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9y678XGz0mtaKMa/jujutsusu_S2_E11.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 12 -->
-        <div class="card">
-          <h4>Episodio 12 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l79194pdflro9e?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l79194pdflro9e?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 12 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 12 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l79194pdflro9e?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l79194pdflro9e?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 12 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/bZKa1W7P9ghP0mw/jujutsusu_S2_E12.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/bZKa1W7P9ghP0mw/jujutsusu_S2_E12.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 12 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 12 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/bZKa1W7P9ghP0mw/jujutsusu_S2_E12.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/bZKa1W7P9ghP0mw/jujutsusu_S2_E12.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 13 -->
-        <div class="card">
-          <h4>Episodio 13 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq4qw9muqjo8g?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq4qw9muqjo8g?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 13 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 13 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq4qw9muqjo8g?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq4qw9muqjo8g?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 13 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/OxyGdMDkyWfZjyr/jujutsusu_S2_E13.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/OxyGdMDkyWfZjyr/jujutsusu_S2_E13.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 13 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 13 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/OxyGdMDkyWfZjyr/jujutsusu_S2_E13.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/OxyGdMDkyWfZjyr/jujutsusu_S2_E13.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 14 -->
-        <div class="card">
-          <h4>Episodio 14 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/q1d3d4dla709o3?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/q1d3d4dla709o3?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 14 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 14 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/q1d3d4dla709o3?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/q1d3d4dla709o3?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 14 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/rKPaMPqx6Wsb6Ol/jujutsusu_S2_E14.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/rKPaMPqx6Wsb6Ol/jujutsusu_S2_E14.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 14 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 14 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/rKPaMPqx6Wsb6Ol/jujutsusu_S2_E14.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/rKPaMPqx6Wsb6Ol/jujutsusu_S2_E14.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 15 -->
-        <div class="card">
-          <h4>Episodio 15 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq4qwk9tq84kmq?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq4qwk9tq84kmq?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 15 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 15 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq4qwk9tq84kmq?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq4qwk9tq84kmq?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 15 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/Vx1aPzrVoVcK2mz/jujutsusu_S2_E15.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/Vx1aPzrVoVcK2mz/jujutsusu_S2_E15.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 15 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 15 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/Vx1aPzrVoVcK2mz/jujutsusu_S2_E15.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/Vx1aPzrVoVcK2mz/jujutsusu_S2_E15.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 16 -->
-        <div class="card">
-          <h4>Episodio 16 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/q1d3d4qqtnd8ov?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/q1d3d4qqtnd8ov?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 16 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 16 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/q1d3d4qqtnd8ov?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/q1d3d4qqtnd8ov?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 16 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/8K9qyYPXp1sjjr/jujutsusu_S2_E16.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/8K9qyYPXp1sjjr/jujutsusu_S2_E16.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 16 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 16 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/8K9qyYPXp1sjjr/jujutsusu_S2_E16.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/8K9qyYPXp1sjjr/jujutsusu_S2_E16.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 17 -->
-        <div class="card">
-          <h4>Episodio 17 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g6roraqjrgv?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g6roraqjrgv?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 17 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 17 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g6roraqjrgv?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g6roraqjrgv?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 17 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/pMXlBgeRVOHryaM/jujutsusu_S2_E17.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/pMXlBgeRVOHryaM/jujutsusu_S2_E17.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 17 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 17 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/pMXlBgeRVOHryaM/jujutsusu_S2_E17.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/pMXlBgeRVOHryaM/jujutsusu_S2_E17.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 18 -->
-        <div class="card">
-          <h4>Episodio 18 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8ljkjpe3hqpqrm?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8ljkjpe3hqpqrm?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 18 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 18 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8ljkjpe3hqpqrm?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8ljkjpe3hqpqrm?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 18 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/BYwW81a3ZxHyzJq/jujutsusu_S2_E18.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/BYwW81a3ZxHyzJq/jujutsusu_S2_E18.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 18 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 18 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/BYwW81a3ZxHyzJq/jujutsusu_S2_E18.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/BYwW81a3ZxHyzJq/jujutsusu_S2_E18.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 19 -->
-        <div class="card">
-          <h4>Episodio 19 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l7919x49hogg67?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l7919x49hogg67?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 19 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 19 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l7919x49hogg67?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l7919x49hogg67?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 19 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/KXBpjvxGZecJKB/jujutsusu_S2_E19.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/KXBpjvxGZecJKB/jujutsusu_S2_E19.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 19 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 19 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/KXBpjvxGZecJKB/jujutsusu_S2_E19.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/KXBpjvxGZecJKB/jujutsusu_S2_E19.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 20 -->
-        <div class="card">
-          <h4>Episodio 20 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g90p6a901oo?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g90p6a901oo?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 20 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 20 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g90p6a901oo?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/pj6g90p6a901oo?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 20 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/QKXp4aZgMjh0Oow/jujutsusu_S2_E20.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/QKXp4aZgMjh0Oow/jujutsusu_S2_E20.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 20 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 20 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/QKXp4aZgMjh0Oow/jujutsusu_S2_E20.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/QKXp4aZgMjh0Oow/jujutsusu_S2_E20.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- Episodio 21 -->
-        <div class="card">
-          <h4>Episodio 21 - MixDrop</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/67r09wlqix0qon?download">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/67r09wlqix0qon?download" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mixdrop.webp" alt="Episodio 21 - MixDrop" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 21 - MixDrop</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/67r09wlqix0qon?download" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/67r09wlqix0qon?download')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 21 - StreamTape</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vo9rKdaZZpC4p24/jujutsusu_S2_E21.mkv.mp4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vo9rKdaZZpC4p24/jujutsusu_S2_E21.mkv.mp4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 21 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 21 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vo9rKdaZZpC4p24/jujutsusu_S2_E21.mkv.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vo9rKdaZZpC4p24/jujutsusu_S2_E21.mkv.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-
-        <!-- MEGA -->
-        <div class="card">
-          <h4>Episodio 1 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/ABtHmIBA#5Rn7efbx3dcqfVlsPFfRjTk6HI6IhFs6GDg79ePuH8I">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/ABtHmIBA#5Rn7efbx3dcqfVlsPFfRjTk6HI6IhFs6GDg79ePuH8I" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 1 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 1 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/ABtHmIBA#5Rn7efbx3dcqfVlsPFfRjTk6HI6IhFs6GDg79ePuH8I" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/ABtHmIBA#5Rn7efbx3dcqfVlsPFfRjTk6HI6IhFs6GDg79ePuH8I')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 2 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dYkgwC7a#ZnVZFCLQ_fc3sK2Fi30OSWxkGNlIlYYPr3UJn21uty0">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dYkgwC7a#ZnVZFCLQ_fc3sK2Fi30OSWxkGNlIlYYPr3UJn21uty0" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 2 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 2 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dYkgwC7a#ZnVZFCLQ_fc3sK2Fi30OSWxkGNlIlYYPr3UJn21uty0" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dYkgwC7a#ZnVZFCLQ_fc3sK2Fi30OSWxkGNlIlYYPr3UJn21uty0')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 3 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/AIk1iJAK#zQ6LifVuRCK7SfHhkgg3h806en4VfPDfA1YAddr9r8s">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/AIk1iJAK#zQ6LifVuRCK7SfHhkgg3h806en4VfPDfA1YAddr9r8s" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 3 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 3 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/AIk1iJAK#zQ6LifVuRCK7SfHhkgg3h806en4VfPDfA1YAddr9r8s" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/AIk1iJAK#zQ6LifVuRCK7SfHhkgg3h806en4VfPDfA1YAddr9r8s')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 4 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/Zd0TGCLY#XtecuvTujFyCKg2MjqqJY_05bLXdTV9LFfq4dW4CMT0">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/Zd0TGCLY#XtecuvTujFyCKg2MjqqJY_05bLXdTV9LFfq4dW4CMT0" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 4 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 4 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/Zd0TGCLY#XtecuvTujFyCKg2MjqqJY_05bLXdTV9LFfq4dW4CMT0" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/Zd0TGCLY#XtecuvTujFyCKg2MjqqJY_05bLXdTV9LFfq4dW4CMT0')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 5 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/YVlRUKRC#xJ1FjAqOT1IpyW_tB5zRJ8IZpD1Lem8L_x9-Ix44eIM">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/YVlRUKRC#xJ1FjAqOT1IpyW_tB5zRJ8IZpD1Lem8L_x9-Ix44eIM" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 5 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 5 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/YVlRUKRC#xJ1FjAqOT1IpyW_tB5zRJ8IZpD1Lem8L_x9-Ix44eIM" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/YVlRUKRC#xJ1FjAqOT1IpyW_tB5zRJ8IZpD1Lem8L_x9-Ix44eIM')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 6 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/EEVCBDRb#xEBBz_Ltf1Tr0G_PPK_Vs88hgutovfH267M82PX3ONY">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/EEVCBDRb#xEBBz_Ltf1Tr0G_PPK_Vs88hgutovfH267M82PX3ONY" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 6 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 6 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/EEVCBDRb#xEBBz_Ltf1Tr0G_PPK_Vs88hgutovfH267M82PX3ONY" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/EEVCBDRb#xEBBz_Ltf1Tr0G_PPK_Vs88hgutovfH267M82PX3ONY')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 7 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/YZkUUJ7R#2TTWx3Sb_dnPR9OM0zrDdVWlPwpMyhU5OL09AATtHbw">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/YZkUUJ7R#2TTWx3Sb_dnPR9OM0zrDdVWlPwpMyhU5OL09AATtHbw" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 7 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 7 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/YZkUUJ7R#2TTWx3Sb_dnPR9OM0zrDdVWlPwpMyhU5OL09AATtHbw" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/YZkUUJ7R#2TTWx3Sb_dnPR9OM0zrDdVWlPwpMyhU5OL09AATtHbw')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 8 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/pJVznBbR#j5KkNIbEqR3JsGOTCxG-VGSjYpxHdzCOPcdo2fJY2SU">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/pJVznBbR#j5KkNIbEqR3JsGOTCxG-VGSjYpxHdzCOPcdo2fJY2SU" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 8 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 8 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/pJVznBbR#j5KkNIbEqR3JsGOTCxG-VGSjYpxHdzCOPcdo2fJY2SU" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/pJVznBbR#j5KkNIbEqR3JsGOTCxG-VGSjYpxHdzCOPcdo2fJY2SU')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 9 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/8RdgWIhB#50V1olVBOQprqjRJAC_aCNY2KUstdE8HF-oRnG5xUtk">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/8RdgWIhB#50V1olVBOQprqjRJAC_aCNY2KUstdE8HF-oRnG5xUtk" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 9 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 9 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/8RdgWIhB#50V1olVBOQprqjRJAC_aCNY2KUstdE8HF-oRnG5xUtk" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/8RdgWIhB#50V1olVBOQprqjRJAC_aCNY2KUstdE8HF-oRnG5xUtk')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 10 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/lckm3ZCD#jVvZrhkveK4zmtCp-9ImBKb-Sk7LdML_Ou8Gltj6hkk">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/lckm3ZCD#jVvZrhkveK4zmtCp-9ImBKb-Sk7LdML_Ou8Gltj6hkk" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 10 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 10 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/lckm3ZCD#jVvZrhkveK4zmtCp-9ImBKb-Sk7LdML_Ou8Gltj6hkk" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/lckm3ZCD#jVvZrhkveK4zmtCp-9ImBKb-Sk7LdML_Ou8Gltj6hkk')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 11 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/pc1AVC6a#7L-nxkBj3z2wh4K7bP7PDyEm9A1jRuIFnSNg-kntsZs">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/pc1AVC6a#7L-nxkBj3z2wh4K7bP7PDyEm9A1jRuIFnSNg-kntsZs" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 11 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 11 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/pc1AVC6a#7L-nxkBj3z2wh4K7bP7PDyEm9A1jRuIFnSNg-kntsZs" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/pc1AVC6a#7L-nxkBj3z2wh4K7bP7PDyEm9A1jRuIFnSNg-kntsZs')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 12 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dE1AGRyB#X-kjPDk6ZamdJHuKQ0Zm2ya5JxV9i_iANNNFQg-BOgk">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dE1AGRyB#X-kjPDk6ZamdJHuKQ0Zm2ya5JxV9i_iANNNFQg-BOgk" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 12 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 12 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dE1AGRyB#X-kjPDk6ZamdJHuKQ0Zm2ya5JxV9i_iANNNFQg-BOgk" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dE1AGRyB#X-kjPDk6ZamdJHuKQ0Zm2ya5JxV9i_iANNNFQg-BOgk')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 13 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/wBVTlJZZ#4TMTbuViRg2JEvsMXNyFVV9fgEgor5NmvS6fw8sBsi4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/wBVTlJZZ#4TMTbuViRg2JEvsMXNyFVV9fgEgor5NmvS6fw8sBsi4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 13 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 13 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/wBVTlJZZ#4TMTbuViRg2JEvsMXNyFVV9fgEgor5NmvS6fw8sBsi4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/wBVTlJZZ#4TMTbuViRg2JEvsMXNyFVV9fgEgor5NmvS6fw8sBsi4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 14 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/4MdgET5D#DORnYcynlwr-Zi098_WLKaUf6eLDEw0g5FIvoN40TxE">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/4MdgET5D#DORnYcynlwr-Zi098_WLKaUf6eLDEw0g5FIvoN40TxE" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 14 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 14 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/4MdgET5D#DORnYcynlwr-Zi098_WLKaUf6eLDEw0g5FIvoN40TxE" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/4MdgET5D#DORnYcynlwr-Zi098_WLKaUf6eLDEw0g5FIvoN40TxE')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 15 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/AM1UGJQC#GcilZrU2cMejJfVCI54u3ztTXKWP8uwNj5LCxXd-LR8">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/AM1UGJQC#GcilZrU2cMejJfVCI54u3ztTXKWP8uwNj5LCxXd-LR8" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 15 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 15 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/AM1UGJQC#GcilZrU2cMejJfVCI54u3ztTXKWP8uwNj5LCxXd-LR8" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/AM1UGJQC#GcilZrU2cMejJfVCI54u3ztTXKWP8uwNj5LCxXd-LR8')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 16 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dBMBxaCL#r07_9WStpzqLQQ1AJL4IoUwd8aKPrWkm2JJ0kAuXFao">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dBMBxaCL#r07_9WStpzqLQQ1AJL4IoUwd8aKPrWkm2JJ0kAuXFao" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 16 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 16 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dBMBxaCL#r07_9WStpzqLQQ1AJL4IoUwd8aKPrWkm2JJ0kAuXFao" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dBMBxaCL#r07_9WStpzqLQQ1AJL4IoUwd8aKPrWkm2JJ0kAuXFao')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 17 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/5d13GIJK#L-jJGlkPB64Faab8deSBrqrvoHWMVpzaH2x6aNPP560">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/5d13GIJK#L-jJGlkPB64Faab8deSBrqrvoHWMVpzaH2x6aNPP560" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 17 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 17 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/5d13GIJK#L-jJGlkPB64Faab8deSBrqrvoHWMVpzaH2x6aNPP560" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/5d13GIJK#L-jJGlkPB64Faab8deSBrqrvoHWMVpzaH2x6aNPP560')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 18 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/pd8DnTQL#wrPX3i4bxSTwE7B4FttYV4x6Oh-2pwSYxTuWOUzZL5Y">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/pd8DnTQL#wrPX3i4bxSTwE7B4FttYV4x6Oh-2pwSYxTuWOUzZL5Y" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 18 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 18 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/pd8DnTQL#wrPX3i4bxSTwE7B4FttYV4x6Oh-2pwSYxTuWOUzZL5Y" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/pd8DnTQL#wrPX3i4bxSTwE7B4FttYV4x6Oh-2pwSYxTuWOUzZL5Y')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 19 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/1Qky3T7K#l5VqMzp3uTZTwjCKd3ki0C7--nkptp_U-sXHIhQx3kI">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/1Qky3T7K#l5VqMzp3uTZTwjCKd3ki0C7--nkptp_U-sXHIhQx3kI" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 19 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 19 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/1Qky3T7K#l5VqMzp3uTZTwjCKd3ki0C7--nkptp_U-sXHIhQx3kI" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/1Qky3T7K#l5VqMzp3uTZTwjCKd3ki0C7--nkptp_U-sXHIhQx3kI')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 20 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/ZdlhiAjA#loCHafCGjnylr07N5mmi6NiiZZPVBlCQQw5MBuznL54">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/ZdlhiAjA#loCHafCGjnylr07N5mmi6NiiZZPVBlCQQw5MBuznL54" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 20 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 20 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/ZdlhiAjA#loCHafCGjnylr07N5mmi6NiiZZPVBlCQQw5MBuznL54" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/ZdlhiAjA#loCHafCGjnylr07N5mmi6NiiZZPVBlCQQw5MBuznL54')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 21 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dAUBEZyZ#Ey5JpQTaai6SSrZv9h4_CPhK5K48NdDyNGCRQgScCoU">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dAUBEZyZ#Ey5JpQTaai6SSrZv9h4_CPhK5K48NdDyNGCRQgScCoU" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 21 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 21 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dAUBEZyZ#Ey5JpQTaai6SSrZv9h4_CPhK5K48NdDyNGCRQgScCoU" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dAUBEZyZ#Ey5JpQTaai6SSrZv9h4_CPhK5K48NdDyNGCRQgScCoU')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Subtitulado -->
-    <section class="section" data-lang="sub" aria-label="Descargas Subtitulado">
-      <div class="download-grid">
-        <!-- MEGA -->
-        <div class="card">
-          <h4>Episodio 1 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/RRsHSTiS#e8BNhqyxoCltQWuB03CaShL-MmAXnzrc9siq2waGw10">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/RRsHSTiS#e8BNhqyxoCltQWuB03CaShL-MmAXnzrc9siq2waGw10" onclick="copyHref(this); return false;">Copiar link</a>
+    <section class="dl-section" data-lang="sub" aria-label="Descargas Sub Español">
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 1 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 1 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/RRsHSTiS#e8BNhqyxoCltQWuB03CaShL-MmAXnzrc9siq2waGw10" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/RRsHSTiS#e8BNhqyxoCltQWuB03CaShL-MmAXnzrc9siq2waGw10')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 2 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/9JsRhIgK#IbGBausol7afE1ZsI4bZq_6lCPk8iZO7URVu2yAFHwQ">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/9JsRhIgK#IbGBausol7afE1ZsI4bZq_6lCPk8iZO7URVu2yAFHwQ" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 2 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 2 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/9JsRhIgK#IbGBausol7afE1ZsI4bZq_6lCPk8iZO7URVu2yAFHwQ" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/9JsRhIgK#IbGBausol7afE1ZsI4bZq_6lCPk8iZO7URVu2yAFHwQ')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 3 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/ZEciSB4I#wUPiOkNl8lnFImurxXTxX0fqb4zHlOf3jXdqNaKlgOI">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/ZEciSB4I#wUPiOkNl8lnFImurxXTxX0fqb4zHlOf3jXdqNaKlgOI" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 3 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 3 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/ZEciSB4I#wUPiOkNl8lnFImurxXTxX0fqb4zHlOf3jXdqNaKlgOI" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/ZEciSB4I#wUPiOkNl8lnFImurxXTxX0fqb4zHlOf3jXdqNaKlgOI')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 4 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/RcMHHZLQ#N6YO-5r1Z3Zfz468HRmt5ioTHNgROHSfiijm7hJ0NPc">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/RcMHHZLQ#N6YO-5r1Z3Zfz468HRmt5ioTHNgROHSfiijm7hJ0NPc" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 4 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 4 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/RcMHHZLQ#N6YO-5r1Z3Zfz468HRmt5ioTHNgROHSfiijm7hJ0NPc" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/RcMHHZLQ#N6YO-5r1Z3Zfz468HRmt5ioTHNgROHSfiijm7hJ0NPc')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 5 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/sdtmzDYA#Isr4SJwvDs8KlCRyXWzeDTyF6yCqshRdYsNsGl-jb5g">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/sdtmzDYA#Isr4SJwvDs8KlCRyXWzeDTyF6yCqshRdYsNsGl-jb5g" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 5 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 5 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/sdtmzDYA#Isr4SJwvDs8KlCRyXWzeDTyF6yCqshRdYsNsGl-jb5g" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/sdtmzDYA#Isr4SJwvDs8KlCRyXWzeDTyF6yCqshRdYsNsGl-jb5g')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 6 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/hJsziKLD#5odLPo1QEPJ44IjFPnNWCHuUpG0j9ZnY7eLmxaPnZv8">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/hJsziKLD#5odLPo1QEPJ44IjFPnNWCHuUpG0j9ZnY7eLmxaPnZv8" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 6 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 6 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/hJsziKLD#5odLPo1QEPJ44IjFPnNWCHuUpG0j9ZnY7eLmxaPnZv8" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/hJsziKLD#5odLPo1QEPJ44IjFPnNWCHuUpG0j9ZnY7eLmxaPnZv8')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 7 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/Rcdh2RIJ#iZv8quIzguaftHAYTYNAA6rI5jAHpRW1B6FptEaqKG4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/Rcdh2RIJ#iZv8quIzguaftHAYTYNAA6rI5jAHpRW1B6FptEaqKG4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 7 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 7 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/Rcdh2RIJ#iZv8quIzguaftHAYTYNAA6rI5jAHpRW1B6FptEaqKG4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/Rcdh2RIJ#iZv8quIzguaftHAYTYNAA6rI5jAHpRW1B6FptEaqKG4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 8 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/gBESxQ7Z#a1b8iKlau4j2HvDDDyc6hqIFP5F_BfvsXNvshBEo3I4">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/gBESxQ7Z#a1b8iKlau4j2HvDDDyc6hqIFP5F_BfvsXNvshBEo3I4" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 8 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 8 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/gBESxQ7Z#a1b8iKlau4j2HvDDDyc6hqIFP5F_BfvsXNvshBEo3I4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/gBESxQ7Z#a1b8iKlau4j2HvDDDyc6hqIFP5F_BfvsXNvshBEo3I4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 9 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/xNV11QgZ#TFlm52ohlYzfJwAHQUjqJXzoxGP8wivYm31Nj2JNCRU">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/xNV11QgZ#TFlm52ohlYzfJwAHQUjqJXzoxGP8wivYm31Nj2JNCRU" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 9 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 9 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/xNV11QgZ#TFlm52ohlYzfJwAHQUjqJXzoxGP8wivYm31Nj2JNCRU" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/xNV11QgZ#TFlm52ohlYzfJwAHQUjqJXzoxGP8wivYm31Nj2JNCRU')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 10 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dQ1hRRyQ#DJT1KtwoOlw59zR1NOx4wzJ1jsjOk2tTSetsBGt7b6I">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dQ1hRRyQ#DJT1KtwoOlw59zR1NOx4wzJ1jsjOk2tTSetsBGt7b6I" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 10 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 10 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dQ1hRRyQ#DJT1KtwoOlw59zR1NOx4wzJ1jsjOk2tTSetsBGt7b6I" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dQ1hRRyQ#DJT1KtwoOlw59zR1NOx4wzJ1jsjOk2tTSetsBGt7b6I')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 11 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/BAczGIra#PKusvDpUJQk1egC1Dwg01XQtx8l3k8BX26JykE4tRJo">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/BAczGIra#PKusvDpUJQk1egC1Dwg01XQtx8l3k8BX26JykE4tRJo" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 11 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 11 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/BAczGIra#PKusvDpUJQk1egC1Dwg01XQtx8l3k8BX26JykE4tRJo" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/BAczGIra#PKusvDpUJQk1egC1Dwg01XQtx8l3k8BX26JykE4tRJo')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 12 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/hV8XEAgI#x159w1OMyoxp9SzTL0xC_nMHWEaxnGwKyIo6cW2mN4I">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/hV8XEAgI#x159w1OMyoxp9SzTL0xC_nMHWEaxnGwKyIo6cW2mN4I" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 12 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 12 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/hV8XEAgI#x159w1OMyoxp9SzTL0xC_nMHWEaxnGwKyIo6cW2mN4I" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/hV8XEAgI#x159w1OMyoxp9SzTL0xC_nMHWEaxnGwKyIo6cW2mN4I')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 13 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/0Z9SGaaL#mND0TMNTo7H4Zh5DekMb0FW6DXkOSgRlcs8TiJBveso">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/0Z9SGaaL#mND0TMNTo7H4Zh5DekMb0FW6DXkOSgRlcs8TiJBveso" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 13 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 13 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/0Z9SGaaL#mND0TMNTo7H4Zh5DekMb0FW6DXkOSgRlcs8TiJBveso" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/0Z9SGaaL#mND0TMNTo7H4Zh5DekMb0FW6DXkOSgRlcs8TiJBveso')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 14 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/MZ8yjBIA#YXvrZjhSQ3jVryFucEsokm3dPZrqnkPoNrLS7tWEQaI">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/MZ8yjBIA#YXvrZjhSQ3jVryFucEsokm3dPZrqnkPoNrLS7tWEQaI" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 14 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 14 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/MZ8yjBIA#YXvrZjhSQ3jVryFucEsokm3dPZrqnkPoNrLS7tWEQaI" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/MZ8yjBIA#YXvrZjhSQ3jVryFucEsokm3dPZrqnkPoNrLS7tWEQaI')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 15 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/gVNxxJYS#6fiLSBY9mn5pMuWbUCjAURYfK9piP08cw9mZSdTeM_8">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/gVNxxJYS#6fiLSBY9mn5pMuWbUCjAURYfK9piP08cw9mZSdTeM_8" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 15 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 15 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/gVNxxJYS#6fiLSBY9mn5pMuWbUCjAURYfK9piP08cw9mZSdTeM_8" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/gVNxxJYS#6fiLSBY9mn5pMuWbUCjAURYfK9piP08cw9mZSdTeM_8')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 16 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/YAsEzTJC#h_CrZ-O-pdUQ85uP9g6X67DU48woS8Bf7O3xtpYvb0M">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/YAsEzTJC#h_CrZ-O-pdUQ85uP9g6X67DU48woS8Bf7O3xtpYvb0M" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 16 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 16 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/YAsEzTJC#h_CrZ-O-pdUQ85uP9g6X67DU48woS8Bf7O3xtpYvb0M" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/YAsEzTJC#h_CrZ-O-pdUQ85uP9g6X67DU48woS8Bf7O3xtpYvb0M')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 17 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/gFEiQC7R#FTupKwdBHvlayctCYCgu1iRDB1JD9S2Mx7dTxbEQdRU">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/gFEiQC7R#FTupKwdBHvlayctCYCgu1iRDB1JD9S2Mx7dTxbEQdRU" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 17 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 17 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/gFEiQC7R#FTupKwdBHvlayctCYCgu1iRDB1JD9S2Mx7dTxbEQdRU" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/gFEiQC7R#FTupKwdBHvlayctCYCgu1iRDB1JD9S2Mx7dTxbEQdRU')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 18 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/MYMRQAZa#afgJdhOpt_Jkko-Ig5rXBi1B0SW1C1Ezn18vOXzEC70">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/MYMRQAZa#afgJdhOpt_Jkko-Ig5rXBi1B0SW1C1Ezn18vOXzEC70" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 18 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 18 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/MYMRQAZa#afgJdhOpt_Jkko-Ig5rXBi1B0SW1C1Ezn18vOXzEC70" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/MYMRQAZa#afgJdhOpt_Jkko-Ig5rXBi1B0SW1C1Ezn18vOXzEC70')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 19 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/8MUCVYya#6YdMTJZRf1Z9GS7ynvJZi8Dm5xgXN5qsw9tnty7CObo">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/8MUCVYya#6YdMTJZRf1Z9GS7ynvJZi8Dm5xgXN5qsw9tnty7CObo" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 19 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 19 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/8MUCVYya#6YdMTJZRf1Z9GS7ynvJZi8Dm5xgXN5qsw9tnty7CObo" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/8MUCVYya#6YdMTJZRf1Z9GS7ynvJZi8Dm5xgXN5qsw9tnty7CObo')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 20 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dF8UkTLD#zyXTHrlY9MEYXQYnB2M5QWWHh772QmEDAEnN4HN3P6Q">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dF8UkTLD#zyXTHrlY9MEYXQYnB2M5QWWHh772QmEDAEnN4HN3P6Q" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 20 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 20 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dF8UkTLD#zyXTHrlY9MEYXQYnB2M5QWWHh772QmEDAEnN4HN3P6Q" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/dF8UkTLD#zyXTHrlY9MEYXQYnB2M5QWWHh772QmEDAEnN4HN3P6Q')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
-        <div class="card">
-          <h4>Episodio 21 - MEGA</h4>
-          <div class="actions">
-            <a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/NN1gGRCB#rOScsh-B0W4-ke5jqzO9kpW3b68izErcDSMQV_pZI9g">Descargar</a>
-            <a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/NN1gGRCB#rOScsh-B0W4-ke5jqzO9kpW3b68izErcDSMQV_pZI9g" onclick="copyHref(this); return false;">Copiar link</a>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 21 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 21 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/NN1gGRCB#rOScsh-B0W4-ke5jqzO9kpW3b68izErcDSMQV_pZI9g" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mega.nz/file/NN1gGRCB#rOScsh-B0W4-ke5jqzO9kpW3b68izErcDSMQV_pZI9g')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
           </div>
         </div>
       </div>
     </section>
-
-  </main>
 
   <footer class="footer">
     <div class="container">
@@ -759,12 +1664,12 @@
           <div class="footer__brand">Mundo Otaku Latino</div>
           <p class="footer__desc">Tu plataforma favorita para ver anime en español latino. +35 series y películas en HD, totalmente gratis.</p>
           <div class="footer__socials" style="margin-top:var(--space-md);">
-            <a class="footer__social" href="https://t.me/Mundoootakulatino" target="_blank" rel="noopener" title="Telegram"><img src="../../ico/telegram.webp" alt="Telegram"></a>
-            <a class="footer__social" href="https://www.facebook.com/STUDIOOTAKU01" target="_blank" rel="noopener" title="Facebook"><img src="../../ico/facebook.webp" alt="Facebook"></a>
-            <a class="footer__social" href="https://www.tiktok.com/@studiootaku01" target="_blank" rel="noopener" title="TikTok"><img src="../../ico/TIKTOK.webp" alt="TikTok"></a>
-            <a class="footer__social" href="https://www.instagram.com/studiootaku01" target="_blank" rel="noopener" title="Instagram"><img src="../../ico/INSTAGRAM.webp" alt="Instagram"></a>
-            <a class="footer__social" href="https://www.youtube.com/@STUDIOOTAKU1" target="_blank" rel="noopener" title="YouTube"><img src="../../ico/youtube.webp" alt="YouTube"></a>
-            <a class="footer__social" href="https://github.com/studioanime977" target="_blank" rel="noopener" title="GitHub"><img src="../../ico/GUITHUP.webp" alt="GitHub"></a>
+            <a class="footer__social" href="https://t.me/Mundoootakulatino" target="_blank" rel="noopener" title="Telegram"><img src="../../../ico/telegram.webp" alt="Telegram"></a>
+            <a class="footer__social" href="https://www.facebook.com/STUDIOOTAKU01" target="_blank" rel="noopener" title="Facebook"><img src="../../../ico/facebook.webp" alt="Facebook"></a>
+            <a class="footer__social" href="https://www.tiktok.com/@studiootaku01" target="_blank" rel="noopener" title="TikTok"><img src="../../../ico/TIKTOK.webp" alt="TikTok"></a>
+            <a class="footer__social" href="https://www.instagram.com/studiootaku01" target="_blank" rel="noopener" title="Instagram"><img src="../../../ico/INSTAGRAM.webp" alt="Instagram"></a>
+            <a class="footer__social" href="https://www.youtube.com/@STUDIOOTAKU1" target="_blank" rel="noopener" title="YouTube"><img src="../../../ico/youtube.webp" alt="YouTube"></a>
+            <a class="footer__social" href="https://github.com/studioanime977" target="_blank" rel="noopener" title="GitHub"><img src="../../../ico/GUITHUP.webp" alt="GitHub"></a>
           </div>
         </div>
         <div>
@@ -798,7 +1703,7 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <span class="footer__copyright">© 2025 Mundo Otaku Latino — StudioOtaku. Todos los derechos reservados.</span>
+        <span class="footer__copyright">&copy; 2025 Mundo Otaku Latino — StudioOtaku. Todos los derechos reservados.</span>
         <span class="footer__copyright">Hecho con ❤️ para la comunidad otaku</span>
       </div>
     </div>

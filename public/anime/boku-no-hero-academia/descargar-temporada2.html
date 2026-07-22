@@ -9,23 +9,201 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Descargas – Boku no Hero Academia Temporada 2</title>
-<link rel="icon" href="../../../ico/logo.webp" type="image/png" sizes="32x32" />
-  <link rel="shortcut icon" href="../../../ico/logo.webp" type="image/png" />
+  <link rel="icon" href="../../../ico/logo.webp" type="image/webp" sizes="32x32" />
+  <link rel="shortcut icon" href="../../../ico/logo.webp" type="image/webp" />
   <link rel="apple-touch-icon" href="../../../ico/logo.webp" />
+  <link rel="stylesheet" href="../../../css/design-system.css">
+
   <style>
-    .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
-    .header-space { margin-top: 8px; }
-    .back-btn { display:inline-block; margin:12px 0; padding:10px 16px; background:#6c63ff; color:#fff; border-radius:8px; text-decoration:none; }
-    .download-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; }
-    .card { background: rgba(255,255,255,0.04); border-radius:10px; padding:12px; }
-    .card h4 { margin:0 0 8px 0; }
-    .actions { display:flex; gap:10px; align-items:center; }
-    .btn { display:inline-block; padding:8px 12px; border-radius:8px; text-decoration:none; }
-    .btn-download { background:#27ae60; color:#fff; }
-    .btn-copy { background:#111; color:#fff; }
-    .section { display:block; }
-    @media (max-width:768px){ .download-grid { grid-template-columns: 1fr; } }
-    /* Footer nuevo */
+    /* ═══════════════════════════════════════════
+       PREMIUM DOWNLOAD PAGE — GLASSMORPHISM
+    ═══════════════════════════════════════════ */
+    .dl-hero {
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+      background: linear-gradient(135deg, rgba(108,99,255,0.15) 0%, rgba(39,174,96,0.1) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-top: 4rem;
+    }
+    .dl-hero__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: rgba(108,99,255,0.2);
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 12px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    .dl-hero__back:hover {
+      background: rgba(108,99,255,0.4);
+      transform: translateY(-2px);
+    }
+    .dl-hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      margin: 0 0 0.5rem;
+      background: linear-gradient(135deg, #fff 0%, #a29bfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .dl-hero p {
+      color: rgba(255,255,255,0.7);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    /* Language Tabs */
+    .dl-tabs {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      flex-wrap: wrap;
+    }
+    .dl-tabs button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: 2px solid rgba(108,99,255,0.3);
+      border-radius: 14px;
+      background: rgba(108,99,255,0.08);
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    .dl-tabs button:hover {
+      border-color: rgba(108,99,255,0.6);
+      background: rgba(108,99,255,0.15);
+      color: #fff;
+    }
+    .dl-tabs button.active {
+      background: linear-gradient(135deg, #6c63ff 0%, #5a4fff 100%);
+      border-color: #6c63ff;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+    }
+    .lang-flag {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    /* Download Grid */
+    .dl-section { display: none; padding: 0 1rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .dl-section.active { display: block; }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    /* Server Card — Glassmorphism */
+    .dl-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .dl-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6c63ff, #27ae60);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .dl-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(108,99,255,0.3);
+      box-shadow: 0 8px 32px rgba(108,99,255,0.15);
+    }
+    .dl-card:hover::before {
+      opacity: 1;
+    }
+    .dl-card__header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .dl-card__logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: rgba(255,255,255,0.05);
+      padding: 2px;
+    }
+    .dl-card__name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #fff;
+    }
+    .dl-card__actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+      flex: 1;
+      justify-content: center;
+    }
+    .dl-btn svg { flex-shrink: 0; }
+    .dl-btn--download {
+      background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(39,174,96,0.3);
+    }
+    .dl-btn--download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(39,174,96,0.4);
+    }
+    .dl-btn--copy {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .dl-btn--copy:hover {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+    .dl-btn--copy.copied {
+      background: rgba(39,174,96,0.2);
+      border-color: rgba(39,174,96,0.4);
+      color: #2ecc71;
+    }
+
+    /* Footer */
     .footer { margin-top: 28px; padding: 16px 0; background: rgba(255,255,255,0.04); border-top: 1px solid rgba(255,255,255,0.08); }
     .footer .footer-content { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .footer .footer-section h3 { margin: 0 0 8px; }
@@ -42,27 +220,58 @@
     .footer .social-item span { line-height: 1; }
     .footer .footer-text { text-align: center; margin-top: 12px; opacity: 0.8; }
     @media (max-width:768px){ .footer .footer-content { grid-template-columns: 1fr; } }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .dl-grid { grid-template-columns: 1fr; }
+      .dl-card__actions { flex-direction: column; }
+    }
   </style>
+
   <script>
-    function copyHref(el){
-      const href = el.getAttribute('href');
-      navigator.clipboard.writeText(href).then(()=>{
-        el.textContent = 'Copiado';
-        setTimeout(()=>{ el.textContent = 'Copiar link'; }, 1500);
+    function setActiveLanguage(lang) {
+      document.querySelectorAll('.dl-tabs button').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === lang);
+      });
+      document.querySelectorAll('.dl-section').forEach(s => {
+        s.classList.toggle('active', s.dataset.lang === lang);
       });
     }
+    function initFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      let lang = params.get('lang') || 'lat';
+      if (!['lat','sub','esp'].includes(lang)) { lang = 'lat'; }
+      setActiveLanguage(lang);
+    }
+    function copyLink(btn, url) {
+      navigator.clipboard.writeText(url).then(() => {
+        btn.classList.add('copied');
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copiado!';
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.classList.remove('copied');
+        }, 2000);
+      }).catch(() => {
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = 'Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
+      });
+    }
+    document.addEventListener('DOMContentLoaded', initFromQuery);
   </script>
-  <style>
-    .header + main.container { padding-top: 6rem; }
-  </style>
-  <link rel="stylesheet" href="../../../css/design-system.css">
-  <link rel="icon" type="image/png" href="../../../ico/logo.webp">
 </head>
 <body>
   <nav class="navbar" id="navbar">
     <div class="navbar__inner">
       <a href="../../index.html" class="navbar__logo">
-        <img src="../../ico/logo.webp" alt="Logo">
+        <img src="../../../ico/logo.webp" alt="Logo">
         <span>Mundo Otaku Latino</span>
       </a>
       <div class="navbar__nav" id="navMenu">
@@ -77,91 +286,825 @@
     </div>
   </nav>
 
-  <main class="container">
-    <a class="back-btn" href="./temporada-2.html">◄ Volver al episodio</a>
-    <h1>Descargas – Boku No Hero Academia Temporada 2</h1>
-    <p>Elige servidor. Los enlaces de StreamTape pasan por el acortador exe.io para protegerlos.</p>
+  <div class="dl-hero">
+    <a class="dl-hero__back" href="./temporada-2.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      ◄ Volver al episodio
+    </a>
+    <h1>Descargas – Boku no Hero Academia Temporada 2</h1>
+    <p>50 servidor(es) disponible(s) — Elige idioma y servidor de tu preferencia</p>
+  </div>
 
-    <section class="section active" data-lang="lat" aria-label="Descargas Español">
-      <div class="download-grid">
-        <div class="card"><h4>Episodio 1 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/yA7pBzwJQvi1Pz8/Boku_no_Hero_Academia_-_Temporada_2_Episodio_01.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/yA7pBzwJQvi1Pz8/Boku_no_Hero_Academia_-_Temporada_2_Episodio_01.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 1 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/T05wSYrL#68UWTewOqoqZxblgnhwsZ-Br2gvyOo5KEK9PzPmIYgE">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/T05wSYrL#68UWTewOqoqZxblgnhwsZ-Br2gvyOo5KEK9PzPmIYgE" onclick="copyHref(this); return false;">Copiar link</a></div></div>
+  <div class="dl-tabs" role="tablist" aria-label="Idiomas">
+      <button role="tab" class="active" data-lang="lat" onclick="setActiveLanguage('lat')">
+        <img src="../../../ico/LAT.webp" alt="" class="lang-flag"> Latino
+      </button>
+  </div>
 
-        <div class="card"><h4>Episodio 2 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/gvWpv7WmrYuqlAo/Boku_no_Hero_Academia_-_Temporada_2_Episodio_02.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/gvWpv7WmrYuqlAo/Boku_no_Hero_Academia_-_Temporada_2_Episodio_02.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 2 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/ugYVFTZR#7v3m7BFm01c3rOAE95uC0tWNruQDp-rHzHk6aWiJA7Q">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/ugYVFTZR#7v3m7BFm01c3rOAE95uC0tWNruQDp-rHzHk6aWiJA7Q" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 3 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/2kXzMZv8kBfZdQ0/Boku_no_Hero_Academia_-_Temporada_2_Episodio_03.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/2kXzMZv8kBfZdQ0/Boku_no_Hero_Academia_-_Temporada_2_Episodio_03.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 3 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/7thRBBTQ#YDPq7bNwuBmWdKKzdbwvosgotHW7db4F9jGb-gkFf3s">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/7thRBBTQ#YDPq7bNwuBmWdKKzdbwvosgotHW7db4F9jGb-gkFf3s" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 4 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/zXWW3bp4bRFgbG/Boku_no_Hero_Academia_-_Temporada_2_Episodio_04.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/zXWW3bp4bRFgbG/Boku_no_Hero_Academia_-_Temporada_2_Episodio_04.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 4 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/Hs4WiShA#Anz83WcUgpCY5XJT57qNCmvZkSyN8d1CIqpmtYm7i8o">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/Hs4WiShA#Anz83WcUgpCY5XJT57qNCmvZkSyN8d1CIqpmtYm7i8o" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 5 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WqpggAOeMaTpV0/Boku_no_Hero_Academia_-_Temporada_2_Episodio_05.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WqpggAOeMaTpV0/Boku_no_Hero_Academia_-_Temporada_2_Episodio_05.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 5 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/fpByVDAZ#bUfdmHyoAIt4aDuH5RlctnIjNgFW4S4ahJ2k6LQdFJg">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/fpByVDAZ#bUfdmHyoAIt4aDuH5RlctnIjNgFW4S4ahJ2k6LQdFJg" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 6 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/eweXY2YpODI9AR/Boku_no_Hero_Academia_-_Temporada_2_Episodio_06.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/eweXY2YpODI9AR/Boku_no_Hero_Academia_-_Temporada_2_Episodio_06.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 6 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/7sI00KKQ#bz4DhPgs7bUqqeYoZncceIadTG6z0Ktevlhjh8N3nKk">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/7sI00KKQ#bz4DhPgs7bUqqeYoZncceIadTG6z0Ktevlhjh8N3nKk" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 7 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/yPjedaxw2rhmra/Boku_no_Hero_Academia_-_Temporada_2_Episodio_07.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/yPjedaxw2rhmra/Boku_no_Hero_Academia_-_Temporada_2_Episodio_07.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 7 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/W4hngD5T#Ac7hDpk7DBPayystG27k_6X8i6GrqTa-EhUTvFyXESo">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/W4hngD5T#Ac7hDpk7DBPayystG27k_6X8i6GrqTa-EhUTvFyXESo" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 8 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/VVbYwK6xb4ik1Q/Boku_no_Hero_Academia_-_Temporada_2_Episodio_08.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/VVbYwK6xb4ik1Q/Boku_no_Hero_Academia_-_Temporada_2_Episodio_08.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 8 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/roog1RZL#j4IVYns30cZ1JLWeh_m9N1atu9n_rcCZlxTf25m-88I">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/roog1RZL#j4IVYns30cZ1JLWeh_m9N1atu9n_rcCZlxTf25m-88I" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 9 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vlK69gOZMeH49bP/Boku_no_Hero_Academia_-_Temporada_2_Episodio_09.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vlK69gOZMeH49bP/Boku_no_Hero_Academia_-_Temporada_2_Episodio_09.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 9 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/WsBHgJBY#TdrlN50G-UGf6Uh3_fkqdC8eJd-ADKKN3dYDtpm6phg">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/WsBHgJBY#TdrlN50G-UGf6Uh3_fkqdC8eJd-ADKKN3dYDtpm6phg" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 10 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ZaJjPkdAl1TqXYg/Boku_no_Hero_Academia_-_Temporada_2_Episodio_10.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ZaJjPkdAl1TqXYg/Boku_no_Hero_Academia_-_Temporada_2_Episodio_10.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 10 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/bg4mGJaC#G_09fDD-W7Cognhmzh4mz587OQLMbT6Urc9IdWfHXFA">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/bg4mGJaC#G_09fDD-W7Cognhmzh4mz587OQLMbT6Urc9IdWfHXFA" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 11 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ykaeJz8wWwi1ABd/Boku_no_Hero_Academia_-_Temporada_2_Episodio_11.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ykaeJz8wWwi1ABd/Boku_no_Hero_Academia_-_Temporada_2_Episodio_11.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 11 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/79Y3VbCK#acnwOEv_1328E6VW-XWSm6NiQD0VN9NU4S6yOgmdZxc">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/79Y3VbCK#acnwOEv_1328E6VW-XWSm6NiQD0VN9NU4S6yOgmdZxc" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 12 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/xklwRgG1lOIk4Vq/Boku_no_Hero_Academia_-_Temporada_2_Episodio_12.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/xklwRgG1lOIk4Vq/Boku_no_Hero_Academia_-_Temporada_2_Episodio_12.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 12 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/it43RbDJ#ufEzEGfaBInFHEyPrfuw0UxPpgbZaAy4MXFI0bb89JM">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/it43RbDJ#ufEzEGfaBInFHEyPrfuw0UxPpgbZaAy4MXFI0bb89JM" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 13 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/12zVmpKoQ0He2bK/Boku_no_Hero_Academia_-_Temporada_2_Episodio_13.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/12zVmpKoQ0He2bK/Boku_no_Hero_Academia_-_Temporada_2_Episodio_13.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 13 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/ClxxAS4b#1xIeORRB0phTwc4jE2uJUleSABxa5uUlhxDgBBB8ISI">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/ClxxAS4b#1xIeORRB0phTwc4jE2uJUleSABxa5uUlhxDgBBB8ISI" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 14 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/r2gQo9DWKmTbmVl/Boku_no_Hero_Academia_-_Temporada_2_Episodio_14.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/r2gQo9DWKmTbmVl/Boku_no_Hero_Academia_-_Temporada_2_Episodio_14.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 14 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/Lk5SlZwQ#nY_LNtyFE0M3asMHlwFpLNRxE22nfiHykUW2PiFfU6k">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/Lk5SlZwQ#nY_LNtyFE0M3asMHlwFpLNRxE22nfiHykUW2PiFfU6k" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 15 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/klpWmzQ46MFOqvL/Boku_no_Hero_Academia_-_Temporada_2_Episodio_15.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/klpWmzQ46MFOqvL/Boku_no_Hero_Academia_-_Temporada_2_Episodio_15.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 15 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/WxQWnZSR#xJ1Ob5do2zRGHXw8AW6lNljSiaRcupQMUDWet0WUwX8">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/WxQWnZSR#xJ1Ob5do2zRGHXw8AW6lNljSiaRcupQMUDWet0WUwX8" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 16 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/2LDr7Rbl8BHRdy/Boku_no_Hero_Academia_-_Temporada_2_Episodio_16.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/2LDr7Rbl8BHRdy/Boku_no_Hero_Academia_-_Temporada_2_Episodio_16.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 16 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/HlZUGCCK#qYw14_ait1I023wg9RHZg2gfQNambgqxmyAx7g3jZZY">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/HlZUGCCK#qYw14_ait1I023wg9RHZg2gfQNambgqxmyAx7g3jZZY" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 17 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/QWr3bO420RS0b1v/Boku_no_Hero_Academia_-_Temporada_2_Episodio_17.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/QWr3bO420RS0b1v/Boku_no_Hero_Academia_-_Temporada_2_Episodio_17.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 17 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/ioBQSYAL#KNNjzbAzhhbQretij3qzzyZdXrLc-gLPd5vK27-XyuY">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/ioBQSYAL#KNNjzbAzhhbQretij3qzzyZdXrLc-gLPd5vK27-XyuY" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 18 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/LePAKLmVqrsRjG1/Boku_no_Hero_Academia_-_Temporada_2_Episodio_18.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/LePAKLmVqrsRjG1/Boku_no_Hero_Academia_-_Temporada_2_Episodio_18.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 18 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/a5QR1TzD#X0UC4-65knU2EwKgCL2O9xmqqiMKd4cKEqXbGtuj8gg">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/a5QR1TzD#X0UC4-65knU2EwKgCL2O9xmqqiMKd4cKEqXbGtuj8gg" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 19 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9XPGyBBoYvtDPk/Boku_no_Hero_Academia_-_Temporada_2_Episodio_19.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9XPGyBBoYvtDPk/Boku_no_Hero_Academia_-_Temporada_2_Episodio_19.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 19 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/mko00ZLA#BYIq4B3TQqjikRpoqLOPk7y4Gbfd9ASjUKexSUf0p-A">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/mko00ZLA#BYIq4B3TQqjikRpoqLOPk7y4Gbfd9ASjUKexSUf0p-A" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 20 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WDWpAQL6DwSeqd/Boku_no_Hero_Academia_-_Temporada_2_Episodio_20.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WDWpAQL6DwSeqd/Boku_no_Hero_Academia_-_Temporada_2_Episodio_20.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 20 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/L9oBEJID#P0rShG5edBtc0yXJT1HiZk_Ok214_I4NcPs1HuCO-Xg">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/L9oBEJID#P0rShG5edBtc0yXJT1HiZk_Ok214_I4NcPs1HuCO-Xg" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 21 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ybRdQmXdMvcemJ/Boku_no_Hero_Academia_-_Temporada_2_Episodio_21.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ybRdQmXdMvcemJ/Boku_no_Hero_Academia_-_Temporada_2_Episodio_21.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 21 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/HwRwzb5b#rMaa8tUmPx-X-5gK9z95ejV-SyR70ZpVRffuLRrnr5I">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/HwRwzb5b#rMaa8tUmPx-X-5gK9z95ejV-SyR70ZpVRffuLRrnr5I" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 22 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/Y64jyZYmdkTvAK3/Boku_no_Hero_Academia_-_Temporada_2_Episodio_22.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/Y64jyZYmdkTvAK3/Boku_no_Hero_Academia_-_Temporada_2_Episodio_22.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 22 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/qoYShRbR#yhFxEQ5GyntVxB-WyRqzaihHyIqEIhALZ0v75qZO-eE">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/qoYShRbR#yhFxEQ5GyntVxB-WyRqzaihHyIqEIhALZ0v75qZO-eE" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 23 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/3WrZjV90mWFdkBV/Boku_no_Hero_Academia_-_Temporada_2_Episodio_23.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/3WrZjV90mWFdkBV/Boku_no_Hero_Academia_-_Temporada_2_Episodio_23.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 23 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/b1Al0QaD#QPGfnLi8xiSzwohYPz0M1JfagAbx2XxOAsjJKmXpOI0">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/b1Al0QaD#QPGfnLi8xiSzwohYPz0M1JfagAbx2XxOAsjJKmXpOI0" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 24 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/bqp0ZABbvBsPvMp/Boku_no_Hero_Academia_-_Temporada_2_Episodio_24.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/bqp0ZABbvBsPvMp/Boku_no_Hero_Academia_-_Temporada_2_Episodio_24.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 24 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/75ByQBJA#mq8LUtPkCVmR5rdqq-l-iMT3CT7NPrA2_aEeCRqYA5g">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/75ByQBJA#mq8LUtPkCVmR5rdqq-l-iMT3CT7NPrA2_aEeCRqYA5g" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-
-        <div class="card"><h4>Episodio 25 - StreamTape</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/g1owBbm9zzC37g/Boku_no_Hero_Academia_-_Temporada_2_Episodio_25.mp4">Descargar</a><a class="btn btn-copy" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/g1owBbm9zzC37g/Boku_no_Hero_Academia_-_Temporada_2_Episodio_25.mp4" onclick="copyHref(this); return false;">Copiar link</a></div></div>
-        <div class="card"><h4>Episodio 25 - MEGA</h4><div class="actions"><a class="btn btn-download" target="_blank" rel="noopener" href="https://mega.nz/file/LhIAxTCJ#WCXSbsxFEKoIrKofe3R5CiQPSOWBftaLyQrzWefjHBs">Descargar</a><a class="btn btn-copy" href="https://mega.nz/file/LhIAxTCJ#WCXSbsxFEKoIrKofe3R5CiQPSOWBftaLyQrzWefjHBs" onclick="copyHref(this); return false;">Copiar link</a></div></div>
+    <section class="dl-section active" data-lang="lat" aria-label="Descargas Latino">
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 1 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 1 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/yA7pBzwJQvi1Pz8/Boku_no_Hero_Academia_-_Temporada_2_Episodio_01.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/yA7pBzwJQvi1Pz8/Boku_no_Hero_Academia_-_Temporada_2_Episodio_01.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 1 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 1 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/T05wSYrL#68UWTewOqoqZxblgnhwsZ-Br2gvyOo5KEK9PzPmIYgE" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/T05wSYrL#68UWTewOqoqZxblgnhwsZ-Br2gvyOo5KEK9PzPmIYgE')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 2 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 2 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/gvWpv7WmrYuqlAo/Boku_no_Hero_Academia_-_Temporada_2_Episodio_02.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/gvWpv7WmrYuqlAo/Boku_no_Hero_Academia_-_Temporada_2_Episodio_02.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 2 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 2 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/ugYVFTZR#7v3m7BFm01c3rOAE95uC0tWNruQDp-rHzHk6aWiJA7Q" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/ugYVFTZR#7v3m7BFm01c3rOAE95uC0tWNruQDp-rHzHk6aWiJA7Q')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 3 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 3 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/2kXzMZv8kBfZdQ0/Boku_no_Hero_Academia_-_Temporada_2_Episodio_03.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/2kXzMZv8kBfZdQ0/Boku_no_Hero_Academia_-_Temporada_2_Episodio_03.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 3 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 3 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/7thRBBTQ#YDPq7bNwuBmWdKKzdbwvosgotHW7db4F9jGb-gkFf3s" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/7thRBBTQ#YDPq7bNwuBmWdKKzdbwvosgotHW7db4F9jGb-gkFf3s')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 4 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 4 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/zXWW3bp4bRFgbG/Boku_no_Hero_Academia_-_Temporada_2_Episodio_04.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/zXWW3bp4bRFgbG/Boku_no_Hero_Academia_-_Temporada_2_Episodio_04.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 4 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 4 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/Hs4WiShA#Anz83WcUgpCY5XJT57qNCmvZkSyN8d1CIqpmtYm7i8o" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/Hs4WiShA#Anz83WcUgpCY5XJT57qNCmvZkSyN8d1CIqpmtYm7i8o')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 5 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 5 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WqpggAOeMaTpV0/Boku_no_Hero_Academia_-_Temporada_2_Episodio_05.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WqpggAOeMaTpV0/Boku_no_Hero_Academia_-_Temporada_2_Episodio_05.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 5 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 5 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/fpByVDAZ#bUfdmHyoAIt4aDuH5RlctnIjNgFW4S4ahJ2k6LQdFJg" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/fpByVDAZ#bUfdmHyoAIt4aDuH5RlctnIjNgFW4S4ahJ2k6LQdFJg')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 6 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 6 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/eweXY2YpODI9AR/Boku_no_Hero_Academia_-_Temporada_2_Episodio_06.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/eweXY2YpODI9AR/Boku_no_Hero_Academia_-_Temporada_2_Episodio_06.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 6 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 6 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/7sI00KKQ#bz4DhPgs7bUqqeYoZncceIadTG6z0Ktevlhjh8N3nKk" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/7sI00KKQ#bz4DhPgs7bUqqeYoZncceIadTG6z0Ktevlhjh8N3nKk')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 7 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 7 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/yPjedaxw2rhmra/Boku_no_Hero_Academia_-_Temporada_2_Episodio_07.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/yPjedaxw2rhmra/Boku_no_Hero_Academia_-_Temporada_2_Episodio_07.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 7 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 7 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/W4hngD5T#Ac7hDpk7DBPayystG27k_6X8i6GrqTa-EhUTvFyXESo" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/W4hngD5T#Ac7hDpk7DBPayystG27k_6X8i6GrqTa-EhUTvFyXESo')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 8 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 8 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/VVbYwK6xb4ik1Q/Boku_no_Hero_Academia_-_Temporada_2_Episodio_08.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/VVbYwK6xb4ik1Q/Boku_no_Hero_Academia_-_Temporada_2_Episodio_08.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 8 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 8 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/roog1RZL#j4IVYns30cZ1JLWeh_m9N1atu9n_rcCZlxTf25m-88I" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/roog1RZL#j4IVYns30cZ1JLWeh_m9N1atu9n_rcCZlxTf25m-88I')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 9 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 9 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vlK69gOZMeH49bP/Boku_no_Hero_Academia_-_Temporada_2_Episodio_09.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vlK69gOZMeH49bP/Boku_no_Hero_Academia_-_Temporada_2_Episodio_09.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 9 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 9 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/WsBHgJBY#TdrlN50G-UGf6Uh3_fkqdC8eJd-ADKKN3dYDtpm6phg" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/WsBHgJBY#TdrlN50G-UGf6Uh3_fkqdC8eJd-ADKKN3dYDtpm6phg')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 10 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 10 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ZaJjPkdAl1TqXYg/Boku_no_Hero_Academia_-_Temporada_2_Episodio_10.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ZaJjPkdAl1TqXYg/Boku_no_Hero_Academia_-_Temporada_2_Episodio_10.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 10 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 10 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/bg4mGJaC#G_09fDD-W7Cognhmzh4mz587OQLMbT6Urc9IdWfHXFA" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/bg4mGJaC#G_09fDD-W7Cognhmzh4mz587OQLMbT6Urc9IdWfHXFA')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 11 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 11 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ykaeJz8wWwi1ABd/Boku_no_Hero_Academia_-_Temporada_2_Episodio_11.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ykaeJz8wWwi1ABd/Boku_no_Hero_Academia_-_Temporada_2_Episodio_11.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 11 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 11 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/79Y3VbCK#acnwOEv_1328E6VW-XWSm6NiQD0VN9NU4S6yOgmdZxc" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/79Y3VbCK#acnwOEv_1328E6VW-XWSm6NiQD0VN9NU4S6yOgmdZxc')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 12 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 12 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/xklwRgG1lOIk4Vq/Boku_no_Hero_Academia_-_Temporada_2_Episodio_12.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/xklwRgG1lOIk4Vq/Boku_no_Hero_Academia_-_Temporada_2_Episodio_12.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 12 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 12 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/it43RbDJ#ufEzEGfaBInFHEyPrfuw0UxPpgbZaAy4MXFI0bb89JM" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/it43RbDJ#ufEzEGfaBInFHEyPrfuw0UxPpgbZaAy4MXFI0bb89JM')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 13 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 13 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/12zVmpKoQ0He2bK/Boku_no_Hero_Academia_-_Temporada_2_Episodio_13.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/12zVmpKoQ0He2bK/Boku_no_Hero_Academia_-_Temporada_2_Episodio_13.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 13 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 13 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/ClxxAS4b#1xIeORRB0phTwc4jE2uJUleSABxa5uUlhxDgBBB8ISI" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/ClxxAS4b#1xIeORRB0phTwc4jE2uJUleSABxa5uUlhxDgBBB8ISI')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 14 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 14 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/r2gQo9DWKmTbmVl/Boku_no_Hero_Academia_-_Temporada_2_Episodio_14.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/r2gQo9DWKmTbmVl/Boku_no_Hero_Academia_-_Temporada_2_Episodio_14.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 14 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 14 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/Lk5SlZwQ#nY_LNtyFE0M3asMHlwFpLNRxE22nfiHykUW2PiFfU6k" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/Lk5SlZwQ#nY_LNtyFE0M3asMHlwFpLNRxE22nfiHykUW2PiFfU6k')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 15 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 15 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/klpWmzQ46MFOqvL/Boku_no_Hero_Academia_-_Temporada_2_Episodio_15.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/klpWmzQ46MFOqvL/Boku_no_Hero_Academia_-_Temporada_2_Episodio_15.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 15 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 15 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/WxQWnZSR#xJ1Ob5do2zRGHXw8AW6lNljSiaRcupQMUDWet0WUwX8" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/WxQWnZSR#xJ1Ob5do2zRGHXw8AW6lNljSiaRcupQMUDWet0WUwX8')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 16 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 16 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/2LDr7Rbl8BHRdy/Boku_no_Hero_Academia_-_Temporada_2_Episodio_16.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/2LDr7Rbl8BHRdy/Boku_no_Hero_Academia_-_Temporada_2_Episodio_16.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 16 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 16 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/HlZUGCCK#qYw14_ait1I023wg9RHZg2gfQNambgqxmyAx7g3jZZY" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/HlZUGCCK#qYw14_ait1I023wg9RHZg2gfQNambgqxmyAx7g3jZZY')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 17 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 17 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/QWr3bO420RS0b1v/Boku_no_Hero_Academia_-_Temporada_2_Episodio_17.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/QWr3bO420RS0b1v/Boku_no_Hero_Academia_-_Temporada_2_Episodio_17.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 17 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 17 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/ioBQSYAL#KNNjzbAzhhbQretij3qzzyZdXrLc-gLPd5vK27-XyuY" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/ioBQSYAL#KNNjzbAzhhbQretij3qzzyZdXrLc-gLPd5vK27-XyuY')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 18 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 18 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/LePAKLmVqrsRjG1/Boku_no_Hero_Academia_-_Temporada_2_Episodio_18.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/LePAKLmVqrsRjG1/Boku_no_Hero_Academia_-_Temporada_2_Episodio_18.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 18 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 18 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/a5QR1TzD#X0UC4-65knU2EwKgCL2O9xmqqiMKd4cKEqXbGtuj8gg" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/a5QR1TzD#X0UC4-65knU2EwKgCL2O9xmqqiMKd4cKEqXbGtuj8gg')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 19 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 19 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9XPGyBBoYvtDPk/Boku_no_Hero_Academia_-_Temporada_2_Episodio_19.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9XPGyBBoYvtDPk/Boku_no_Hero_Academia_-_Temporada_2_Episodio_19.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 19 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 19 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/mko00ZLA#BYIq4B3TQqjikRpoqLOPk7y4Gbfd9ASjUKexSUf0p-A" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/mko00ZLA#BYIq4B3TQqjikRpoqLOPk7y4Gbfd9ASjUKexSUf0p-A')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 20 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 20 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WDWpAQL6DwSeqd/Boku_no_Hero_Academia_-_Temporada_2_Episodio_20.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WDWpAQL6DwSeqd/Boku_no_Hero_Academia_-_Temporada_2_Episodio_20.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 20 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 20 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/L9oBEJID#P0rShG5edBtc0yXJT1HiZk_Ok214_I4NcPs1HuCO-Xg" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/L9oBEJID#P0rShG5edBtc0yXJT1HiZk_Ok214_I4NcPs1HuCO-Xg')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 21 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 21 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ybRdQmXdMvcemJ/Boku_no_Hero_Academia_-_Temporada_2_Episodio_21.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ybRdQmXdMvcemJ/Boku_no_Hero_Academia_-_Temporada_2_Episodio_21.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 21 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 21 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/HwRwzb5b#rMaa8tUmPx-X-5gK9z95ejV-SyR70ZpVRffuLRrnr5I" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/HwRwzb5b#rMaa8tUmPx-X-5gK9z95ejV-SyR70ZpVRffuLRrnr5I')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 22 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 22 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/Y64jyZYmdkTvAK3/Boku_no_Hero_Academia_-_Temporada_2_Episodio_22.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/Y64jyZYmdkTvAK3/Boku_no_Hero_Academia_-_Temporada_2_Episodio_22.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 22 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 22 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/qoYShRbR#yhFxEQ5GyntVxB-WyRqzaihHyIqEIhALZ0v75qZO-eE" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/qoYShRbR#yhFxEQ5GyntVxB-WyRqzaihHyIqEIhALZ0v75qZO-eE')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 23 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 23 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/3WrZjV90mWFdkBV/Boku_no_Hero_Academia_-_Temporada_2_Episodio_23.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/3WrZjV90mWFdkBV/Boku_no_Hero_Academia_-_Temporada_2_Episodio_23.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 23 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 23 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/b1Al0QaD#QPGfnLi8xiSzwohYPz0M1JfagAbx2XxOAsjJKmXpOI0" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/b1Al0QaD#QPGfnLi8xiSzwohYPz0M1JfagAbx2XxOAsjJKmXpOI0')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 24 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 24 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/bqp0ZABbvBsPvMp/Boku_no_Hero_Academia_-_Temporada_2_Episodio_24.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/bqp0ZABbvBsPvMp/Boku_no_Hero_Academia_-_Temporada_2_Episodio_24.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 24 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 24 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/75ByQBJA#mq8LUtPkCVmR5rdqq-l-iMT3CT7NPrA2_aEeCRqYA5g" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/75ByQBJA#mq8LUtPkCVmR5rdqq-l-iMT3CT7NPrA2_aEeCRqYA5g')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/streamtape.webp" alt="Episodio 25 - StreamTape" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 25 - StreamTape</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/g1owBbm9zzC37g/Boku_no_Hero_Academia_-_Temporada_2_Episodio_25.mp4" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/g1owBbm9zzC37g/Boku_no_Hero_Academia_-_Temporada_2_Episodio_25.mp4')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+        <div class="dl-card">
+          <div class="dl-card__header">
+            <img src="../../../ico/mega.webp" alt="Episodio 25 - MEGA" class="dl-card__logo" loading="lazy">
+            <span class="dl-card__name">Episodio 25 - MEGA</span>
+          </div>
+          <div class="dl-card__actions">
+            <a class="dl-btn dl-btn--download" href="https://mega.nz/file/LhIAxTCJ#WCXSbsxFEKoIrKofe3R5CiQPSOWBftaLyQrzWefjHBs" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar
+            </a>
+            <button class="dl-btn dl-btn--copy" onclick="copyLink(this, 'https://mega.nz/file/LhIAxTCJ#WCXSbsxFEKoIrKofe3R5CiQPSOWBftaLyQrzWefjHBs')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+        </div>
       </div>
     </section>
-
-  </main>
 
   <footer class="footer">
     <div class="container">
@@ -170,12 +1113,12 @@
           <div class="footer__brand">Mundo Otaku Latino</div>
           <p class="footer__desc">Tu plataforma favorita para ver anime en español latino. +35 series y películas en HD, totalmente gratis.</p>
           <div class="footer__socials" style="margin-top:var(--space-md);">
-            <a class="footer__social" href="https://t.me/Mundoootakulatino" target="_blank" rel="noopener" title="Telegram"><img src="../../ico/telegram.webp" alt="Telegram"></a>
-            <a class="footer__social" href="https://www.facebook.com/STUDIOOTAKU01" target="_blank" rel="noopener" title="Facebook"><img src="../../ico/facebook.webp" alt="Facebook"></a>
-            <a class="footer__social" href="https://www.tiktok.com/@studiootaku01" target="_blank" rel="noopener" title="TikTok"><img src="../../ico/TIKTOK.webp" alt="TikTok"></a>
-            <a class="footer__social" href="https://www.instagram.com/studiootaku01" target="_blank" rel="noopener" title="Instagram"><img src="../../ico/INSTAGRAM.webp" alt="Instagram"></a>
-            <a class="footer__social" href="https://www.youtube.com/@STUDIOOTAKU1" target="_blank" rel="noopener" title="YouTube"><img src="../../ico/youtube.webp" alt="YouTube"></a>
-            <a class="footer__social" href="https://github.com/studioanime977" target="_blank" rel="noopener" title="GitHub"><img src="../../ico/GUITHUP.webp" alt="GitHub"></a>
+            <a class="footer__social" href="https://t.me/Mundoootakulatino" target="_blank" rel="noopener" title="Telegram"><img src="../../../ico/telegram.webp" alt="Telegram"></a>
+            <a class="footer__social" href="https://www.facebook.com/STUDIOOTAKU01" target="_blank" rel="noopener" title="Facebook"><img src="../../../ico/facebook.webp" alt="Facebook"></a>
+            <a class="footer__social" href="https://www.tiktok.com/@studiootaku01" target="_blank" rel="noopener" title="TikTok"><img src="../../../ico/TIKTOK.webp" alt="TikTok"></a>
+            <a class="footer__social" href="https://www.instagram.com/studiootaku01" target="_blank" rel="noopener" title="Instagram"><img src="../../../ico/INSTAGRAM.webp" alt="Instagram"></a>
+            <a class="footer__social" href="https://www.youtube.com/@STUDIOOTAKU1" target="_blank" rel="noopener" title="YouTube"><img src="../../../ico/youtube.webp" alt="YouTube"></a>
+            <a class="footer__social" href="https://github.com/studioanime977" target="_blank" rel="noopener" title="GitHub"><img src="../../../ico/GUITHUP.webp" alt="GitHub"></a>
           </div>
         </div>
         <div>
@@ -209,82 +1152,12 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <span class="footer__copyright">© 2025 Mundo Otaku Latino — StudioOtaku. Todos los derechos reservados.</span>
+        <span class="footer__copyright">&copy; 2025 Mundo Otaku Latino — StudioOtaku. Todos los derechos reservados.</span>
         <span class="footer__copyright">Hecho con ❤️ para la comunidad otaku</span>
       </div>
     </div>
   </footer>
 
-  <script>
-    // Permite abrir esta página con ?lang=lat|es|sub desde el episodio
-  </script>
-  
-<script src="../../../assets/js/ads.js"></script>
-<!-- OLD LINKS PRESERVED:
-https://exe.io/ANIMETV
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/l79v49wecqvmnw4?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/vkq1jq6of6kp48?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/elzrgzn9iq1q1n8?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qowq9mamw90q3?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/jdkvrkglsmdxmk?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/k0evoexotqz49k?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qowqjzcwmkvj?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/4d9oj96zinv83p?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/jdkvrk6jf8dm0e?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/r60v7014ao1xk?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/36qow34gsj7oww?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/xw91xq1nuxm7vm?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/jdkvrzz7t0mw1p?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/q1d709lqc608zg?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/wlw9qmnvuvwr3d?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/owzd69emi4xzx1?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/wlw9qmr7a1xlvv?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/8lj9mqg0s1vlnw?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/elzrg0d9uq0v70r?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/xw91xq3gsxo8rg?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/03z47j1puk7mnj?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/nln8exk8u9de17?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/1nodk47xh3qop1?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/nln8exega6nq7j?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://mxdrop.to/f/k0evowvwa7ezgm?download
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/yA7pBzwJQvi1Pz8/Boku_no_Hero_Academia_-_Temporada_2_Episodio_01.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/gvWpv7WmrYuqlAo/Boku_no_Hero_Academia_-_Temporada_2_Episodio_02.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/2kXzMZv8kBfZdQ0/Boku_no_Hero_Academia_-_Temporada_2_Episodio_03.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/zXWW3bp4bRFgbG/Boku_no_Hero_Academia_-_Temporada_2_Episodio_04.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WqpggAOeMaTpV0/Boku_no_Hero_Academia_-_Temporada_2_Episodio_05.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/eweXY2YpODI9AR/Boku_no_Hero_Academia_-_Temporada_2_Episodio_06.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/yPjedaxw2rhmra/Boku_no_Hero_Academia_-_Temporada_2_Episodio_07.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/VVbYwK6xb4ik1Q/Boku_no_Hero_Academia_-_Temporada_2_Episodio_08.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/vlK69gOZMeH49bP/Boku_no_Hero_Academia_-_Temporada_2_Episodio_09.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ZaJjPkdAl1TqXYg/Boku_no_Hero_Academia_-_Temporada_2_Episodio_10.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ykaeJz8wWwi1ABd/Boku_no_Hero_Academia_-_Temporada_2_Episodio_11.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/xklwRgG1lOIk4Vq/Boku_no_Hero_Academia_-_Temporada_2_Episodio_12.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/12zVmpKoQ0He2bK/Boku_no_Hero_Academia_-_Temporada_2_Episodio_13.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/r2gQo9DWKmTbmVl/Boku_no_Hero_Academia_-_Temporada_2_Episodio_14.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/klpWmzQ46MFOqvL/Boku_no_Hero_Academia_-_Temporada_2_Episodio_15.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/2LDr7Rbl8BHRdy/Boku_no_Hero_Academia_-_Temporada_2_Episodio_16.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/QWr3bO420RS0b1v/Boku_no_Hero_Academia_-_Temporada_2_Episodio_17.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/LePAKLmVqrsRjG1/Boku_no_Hero_Academia_-_Temporada_2_Episodio_18.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/9XPGyBBoYvtDPk/Boku_no_Hero_Academia_-_Temporada_2_Episodio_19.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/WDWpAQL6DwSeqd/Boku_no_Hero_Academia_-_Temporada_2_Episodio_20.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/ybRdQmXdMvcemJ/Boku_no_Hero_Academia_-_Temporada_2_Episodio_21.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/Y64jyZYmdkTvAK3/Boku_no_Hero_Academia_-_Temporada_2_Episodio_22.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/3WrZjV90mWFdkBV/Boku_no_Hero_Academia_-_Temporada_2_Episodio_23.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/bqp0ZABbvBsPvMp/Boku_no_Hero_Academia_-_Temporada_2_Episodio_24.mp4
-https://exe.io/st?api=110e7b6cbdf7a5aa354afb395e889c7aba3411c6&url=https://streamtape.com/v/g1owBbm9zzC37g/Boku_no_Hero_Academia_-_Temporada_2_Episodio_25.mp4
-https://exe.io/ANIMETV
-https://exe.io/ANIMETV
-https://t.me/Mundoootakulatino
-https://t.me/qquiCA9FiB41MDkx
-https://rumble.com/c/c-6184817?e9s=src_v1_clr
-https://www.facebook.com/STUDIOOTAKU01
-https://www.facebook.com/groups/723496132540351
-https://www.facebook.com/groups/1071796301003086
-https://www.tiktok.com/@studiootaku01
-https://www.instagram.com/studiootaku01
-https://github.com/studioanime977
-https://www.youtube.com/@STUDIOOTAKU1
-https://chat.whatsapp.com/LgQP3YXx2eS2XRav5ashRm
--->
+  <script src="../../../assets/js/ads.js"></script>
 </body>
 </html>
