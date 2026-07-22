@@ -69,7 +69,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="text" placeholder="Buscar anime..." id="search-input">
       </div>
-      <button class="navbar__menu-btn" id="menu-btn" aria-label="Menu">â˜°</button>
+      <button class="navbar__menu-btn" id="menu-btn" aria-label="Menu">☰</button>
     </div>
   </nav>
 
@@ -83,7 +83,7 @@
         <span class="tag">Shonen</span>
       </div>
       <div class="series-hero__actions">
-        <a class="btn btn--primary" href="#">â–¶ Comenzar a ver</a>
+        <a class="btn btn--primary" href="#">▶ Comenzar a ver</a>
         <a class="btn btn--secondary" href="#episodios">Ver episodios</a>
         <a class="btn btn--ghost" id="download-link" href="#">Descargar</a>
       </div>
@@ -163,7 +163,7 @@
     if (menuBtn && navMenu) {
       menuBtn.addEventListener('click', () => {
         navMenu.classList.toggle('active');
-        menuBtn.textContent = navMenu.classList.contains('active') ? 'âœ•' : 'â˜°';
+        menuBtn.textContent = navMenu.classList.contains('active') ? 'âœ•' : '☰';
       });
     }
 
@@ -175,7 +175,7 @@
     });
 
     // Seasons data
-    const seasons = { '1': { count: 24, url: 'season1.html', thumb: '../../../img/Nanatsu no taizai TEM  1.jpg', dl: 'descargar-s1.html' },'2': { count: 24, url: 'season2.html', thumb: '../../../img/Nanatsu no taizai TEM  2.jpg', dl: 'descargar-s2.html' },'3': { count: 24, url: 'season3.html', thumb: '../../../img/Nanatsu no taizai TEM  3.jpg', dl: 'descargar-s3.html' },'4': { count: 24, url: 'season4.html', thumb: '../../../img/Nanatsu no taizai TEM  4.jpg', dl: 'descargar-s4.html' },'5': { count: 24, url: 'season5.html', thumb: '../../../img/Nanatsu no taizai TEM  5.jpg', dl: 'descargar-s5.html' },'pc': { count: 1, url: 'prisioneros-del-cielo.html', thumb: '../../../img/Nanatsu no taizai Prisioneros del Cielo.jpg', dl: 'descargar-PrisionerosdelCielo.html' },'ml': { count: 1, url: 'la-maldicion-de-la-luz.html', thumb: '../../../img/Nanatsu no taizai La MaldiciÃ³n de la Luz.jpg', dl: 'descargar-maldiciondelaluz.html' } };
+    const seasons = { '1': { count: 24, url: 'season1.html', thumb: '../../../img/Nanatsu no taizai TEM  1.jpg', dl: 'descargar-s1.html' },'2': { count: 24, url: 'season2.html', thumb: '../../../img/Nanatsu no taizai TEM  2.jpg', dl: 'descargar-s2.html' },'3': { count: 24, url: 'season3.html', thumb: '../../../img/Nanatsu no taizai TEM  3.jpg', dl: 'descargar-s3.html' },'4': { count: 24, url: 'season4.html', thumb: '../../../img/Nanatsu no taizai TEM  4.jpg', dl: 'descargar-s4.html' },'5': { count: 24, url: 'season5.html', thumb: '../../../img/Nanatsu no taizai TEM  5.jpg', dl: 'descargar-s5.html' },'pc': { count: 1, url: 'prisioneros-del-cielo.html', thumb: '../../../img/Nanatsu no taizai Prisioneros del Cielo.jpg', dl: 'descargar-PrisionerosdelCielo.html' },'ml': { count: 1, url: 'la-maldicion-de-la-luz.html', thumb: '../../../img/Nanatsu no taizai La MaldiciÍ³n de la Luz.jpg', dl: 'descargar-maldiciondelaluz.html' } };
 
     // Populate season select
     const select = document.getElementById('season');
@@ -204,7 +204,7 @@
           <div class="ep-card__thumb"><img src="" alt="" loading="lazy"></div>
           <div class="ep-card__info">
             <div class="ep-card__title"></div>
-            <div class="ep-card__meta">23m &middot; Latino</div>
+            <div class="ep-card__meta">23m · Latino</div>
           </div>
           <a class="ep-card__link" href=""></a>
         </div>;

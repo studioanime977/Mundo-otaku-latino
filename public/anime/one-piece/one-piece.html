@@ -69,7 +69,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="text" placeholder="Buscar anime..." id="search-input">
       </div>
-      <button class="navbar__menu-btn" id="menu-btn" aria-label="Menu">â˜°</button>
+      <button class="navbar__menu-btn" id="menu-btn" aria-label="Menu">☰</button>
     </div>
   </nav>
 
@@ -83,7 +83,7 @@
         <span class="tag">Accion</span>
       </div>
       <div class="series-hero__actions">
-        <a class="btn btn--primary" href="#">â–¶ Comenzar a ver</a>
+        <a class="btn btn--primary" href="#">▶ Comenzar a ver</a>
         <a class="btn btn--secondary" href="#episodios">Ver episodios</a>
         <a class="btn btn--ghost" id="download-link" href="#">Descargar</a>
       </div>
@@ -163,7 +163,7 @@
     if (menuBtn && navMenu) {
       menuBtn.addEventListener('click', () => {
         navMenu.classList.toggle('active');
-        menuBtn.textContent = navMenu.classList.contains('active') ? 'âœ•' : 'â˜°';
+        menuBtn.textContent = navMenu.classList.contains('active') ? 'âœ•' : '☰';
       });
     }
 
@@ -204,7 +204,7 @@
           <div class="ep-card__thumb"><img src="" alt="" loading="lazy"></div>
           <div class="ep-card__info">
             <div class="ep-card__title"></div>
-            <div class="ep-card__meta">23m &middot; Latino</div>
+            <div class="ep-card__meta">23m · Latino</div>
           </div>
           <a class="ep-card__link" href=""></a>
         </div>;

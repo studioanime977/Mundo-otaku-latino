@@ -17,7 +17,7 @@
   <meta property="og:title" content="Kono Oto Tomare! | Mundo Otaku Latino">
   <meta property="og:description" content="Ver Kono Oto Tomare online - temporada 1 en espanol latino.">
   <meta property="og:url" content="https://mundootakulatino.vercel.app/public/anime/kono-oto-tomare/kono-oto-tomare.html">
-  <meta property="og:image" content="https://mundootakulatino.vercel.app/img/Kono%20oto%20tomarÃ©%20Season%201.png">
+  <meta property="og:image" content="https://mundootakulatino.vercel.app/img/Kono%20oto%20tomaré%20Season%201.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kono Oto Tomare! | Mundo Otaku Latino">
   <meta name="twitter:description" content="Ver Kono Oto Tomare online - temporada 1 en espanol latino.">
@@ -69,12 +69,12 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="text" placeholder="Buscar anime..." id="search-input">
       </div>
-      <button class="navbar__menu-btn" id="menu-btn" aria-label="Menu">â˜°</button>
+      <button class="navbar__menu-btn" id="menu-btn" aria-label="Menu">☰</button>
     </div>
   </nav>
 
   <!-- SERIES HERO -->
-  <section class="series-hero" style="background-image:url('../../../img/Kono oto tomarÃ© Season 1.png')">
+  <section class="series-hero" style="background-image:url('../../../img/Kono oto tomaré Season 1.png')">
     <div class="series-hero__content">
       <h1 class="series-hero__title">Kono Oto Tomare!</h1>
       <div class="series-hero__meta">
@@ -83,7 +83,7 @@
         <span class="tag">Romance</span>
       </div>
       <div class="series-hero__actions">
-        <a class="btn btn--primary" href="#">â–¶ Comenzar a ver</a>
+        <a class="btn btn--primary" href="#">▶ Comenzar a ver</a>
         <a class="btn btn--secondary" href="#episodios">Ver episodios</a>
         <a class="btn btn--ghost" id="download-link" href="#">Descargar</a>
       </div>
@@ -163,7 +163,7 @@
     if (menuBtn && navMenu) {
       menuBtn.addEventListener('click', () => {
         navMenu.classList.toggle('active');
-        menuBtn.textContent = navMenu.classList.contains('active') ? 'âœ•' : 'â˜°';
+        menuBtn.textContent = navMenu.classList.contains('active') ? 'âœ•' : '☰';
       });
     }
 
@@ -175,7 +175,7 @@
     });
 
     // Seasons data
-    const seasons = { '1': { count: 13, url: 'temporada-1.html', thumb: '../../../img/Kono oto tomarÃ© Season 1.png', dl: 'descargar-s1.html' } };
+    const seasons = { '1': { count: 13, url: 'temporada-1.html', thumb: '../../../img/Kono oto tomaré Season 1.png', dl: 'descargar-s1.html' } };
 
     // Populate season select
     const select = document.getElementById('season');
@@ -204,7 +204,7 @@
           <div class="ep-card__thumb"><img src="" alt="" loading="lazy"></div>
           <div class="ep-card__info">
             <div class="ep-card__title"></div>
-            <div class="ep-card__meta">23m &middot; Latino</div>
+            <div class="ep-card__meta">23m · Latino</div>
           </div>
           <a class="ep-card__link" href=""></a>
         </div>;

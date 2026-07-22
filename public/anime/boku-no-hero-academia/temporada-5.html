@@ -18,7 +18,7 @@
   .left-content { flex: 3; }
   .right-content { flex: 1; }
 
-  /* Miniaturas en la secciÃ³n Popular (desktop) */
+  /* Miniaturas en la secciÍ³n Popular (desktop) */
   .right-content .popular-item { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.03); margin-bottom: 10px; cursor: pointer; }
   .right-content .popular-item:hover { background: rgba(255,255,255,0.06); }
   .right-content .popular-item img { width: 120px; height: 72px; object-fit: cover; border-radius: 6px; display: block; }
@@ -40,7 +40,7 @@
 
   /* Opcional: asegurar que el iframe del reproductor se vea bien */
   .reproductor-video iframe { width: 100%; height: 480px; border: none; }
-  /* BotÃ³n Descargar alineado a la derecha */
+  /* BotÍ³n Descargar alineado a la derecha */
   .video-functions { align-items: center; }
   .download-btn { margin-left: auto; background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); }
   .function-btn.disabled { opacity: 0.5; pointer-events: none; }
@@ -81,15 +81,15 @@
       </div>
 
       <div class="description">
-        <p>En esta temporada, los estudiantes de la Clase 1-A participan en el entrenamiento conjunto con la Clase 1-B y enfrentan nuevos desafÃ­os mientras desarrollan sus habilidades como hÃ©roes.</p>
+        <p>En esta temporada, los estudiantes de la Clase 1-A participan en el entrenamiento conjunto con la Clase 1-B y enfrentan nuevos desafÍ­os mientras desarrollan sus habilidades como héroes.</p>
       </div>
 
       <div class="contenedor-video">
         <div class="player-options">
-          <button id="opcion1-btn" class="player-btn active" onclick="switchPlayer('opcion1')">OPCIÃ“N 1</button>
-          <button id="opcion2-btn" class="player-btn" onclick="switchPlayer('opcion2')">OPCIÃ“N 2</button>
-          <button id="opcion3-btn" class="player-btn" onclick="switchPlayer('opcion3')">OPCIÃ“N 3</button>
-          <button id="opcion4-btn" class="player-btn" onclick="switchPlayer('opcion4')">OPCIÃ“N 4</button>
+          <button id="opcion1-btn" class="player-btn active" onclick="switchPlayer('opcion1')">OPCIÍ“N 1</button>
+          <button id="opcion2-btn" class="player-btn" onclick="switchPlayer('opcion2')">OPCIÍ“N 2</button>
+          <button id="opcion3-btn" class="player-btn" onclick="switchPlayer('opcion3')">OPCIÍ“N 3</button>
+          <button id="opcion4-btn" class="player-btn" onclick="switchPlayer('opcion4')">OPCIÍ“N 4</button>
         </div>
         <div class="reproductor-video">
           <div id="opcion1-player" class="player-container active">
@@ -113,13 +113,13 @@
       </div>
 
       <div class="description">
-        <p>Boku No Hero Academia continÃºa emocionando con acciÃ³n y drama mientras los hÃ©roes en formaciÃ³n enfrentan pruebas cada vez mÃ¡s difÃ­ciles.</p>
+        <p>Boku No Hero Academia continÍºa emocionando con acciÍ³n y drama mientras los héroes en formaciÍ³n enfrentan pruebas cada vez más difÍ­ciles.</p>
       </div>
 
       <div class="episodes-container">
         <h3 style="text-align:center; margin-bottom: 1.5rem; font-size: 1.8rem;">Episodios</h3>
         <div class="episodes-grid" id="episodes-grid">
-          <!-- Los episodios se generarÃ¡n con JavaScript -->
+          <!-- Los episodios se generarán con JavaScript -->
         </div>
       </div>
     </div>
@@ -148,7 +148,7 @@
       </div>
       <div class="popular-item" onclick="window.location.href='../../../public/anime/naruto/naruto.html'">
         <img src="../../../img/Naruto Classic.webp" alt="Naruto">
-        <div class="title">Naruto - ClÃ¡sico</div>
+        <div class="title">Naruto - Clásico</div>
       </div>
       <div class="popular-item" onclick="window.location.href='../../../public/anime/one-piece/one-piece.html'">
         <img src="../../../img/One Piece Wano.webp" alt="One Piece">
@@ -176,7 +176,7 @@
   </main>
 
   <style>
-    /* Ajustes para dispositivos mÃ³viles */
+    /* Ajustes para dispositivos mÍ³viles */
     @media (max-width: 768px) {
       .header {
         display: flex;
@@ -288,13 +288,13 @@
   </style>
 
   <script>
-    // FunciÃ³n para expandir el reproductor
+    // FunciÍ³n para expandir el reproductor
     function expandPlayer() {
       const videoContainer = document.querySelector('.contenedor-video');
       videoContainer.classList.toggle('expanded');
     }
   
-    // FunciÃ³n para apagar/encender las luces
+    // FunciÍ³n para apagar/encender las luces
     function toggleLights() {
       document.body.classList.toggle('lights-off');
     }
@@ -311,7 +311,7 @@
       }
     });
   
-    // Preservar los datos de episodios existentes o crear una estructura bÃ¡sica
+    // Preservar los datos de episodios existentes o crear una estructura básica
     const episodes = [
       { num: 1, title: "Episodio 1", op1: "", op2: "", op3: "", op4: "" },
       { num: 2, title: "Episodio 2", op1: "", op2: "", op3: "", op4: "" },
@@ -396,7 +396,7 @@
       updateDownloadLink();
     }
 
-    // Determina el URL original segÃºn el reproductor activo
+    // Determina el URL original segÍºn el reproductor activo
     function getUrlForOption(ep, option) {
       if (!ep) return '';
       const map = { opcion1: 'op1', opcion2: 'op2', opcion3: 'op3', opcion4: 'op4' };
@@ -404,7 +404,7 @@
       return ep[key] || '';
     }
 
-    // Actualiza el botÃ³n Descargar con el enlace del reproductor activo
+    // Actualiza el botÍ³n Descargar con el enlace del reproductor activo
     function updateDownloadLink() {
       const a = document.getElementById('download-btn');
       const url = getUrlForOption(currentEpisode, currentOption);
