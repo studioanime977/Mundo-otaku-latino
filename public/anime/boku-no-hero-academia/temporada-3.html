@@ -24,7 +24,7 @@
   .left-content { flex: 3; }
   .right-content { flex: 1; }
 
-  /* Miniaturas en la secciÍ³n Popular (desktop) */
+  /* Miniaturas en la sección Popular (desktop) */
   .right-content .popular-item { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 8px; background: rgba(255,255,255,0.03); margin-bottom: 10px; cursor: pointer; }
   .right-content .popular-item:hover { background: rgba(255,255,255,0.06); }
   .right-content .popular-item img { width: 120px; height: 72px; object-fit: cover; border-radius: 6px; display: block; }
@@ -46,7 +46,7 @@
 
   /* Opcional: asegurar que el iframe del reproductor se vea bien */
   .reproductor-video iframe { width: 100%; height: 480px; border: none; }
-  /* BotÍ³n Descargar alineado a la derecha */
+  /* Botón Descargar alineado a la derecha */
   .video-functions { align-items: center; }
   .download-btn { margin-left: auto; background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%); }
   .function-btn.disabled { opacity: 0.5; pointer-events: none; }
@@ -112,13 +112,13 @@
 
         <div class="player-options">
 
-          <button id="opcion1-btn" class="player-btn active" onclick="switchPlayer('opcion1')">OPCIÍ“N 1</button>
+          <button id="opcion1-btn" class="player-btn active" onclick="switchPlayer('opcion1')">OPCIÓN 1</button>
 
-          <button id="opcion2-btn" class="player-btn" onclick="switchPlayer('opcion2')">OPCIÍ“N 2</button>
+          <button id="opcion2-btn" class="player-btn" onclick="switchPlayer('opcion2')">OPCIÓN 2</button>
 
-          <button id="opcion3-btn" class="player-btn" onclick="switchPlayer('opcion3')">OPCIÍ“N 3</button>
+          <button id="opcion3-btn" class="player-btn" onclick="switchPlayer('opcion3')">OPCIÓN 3</button>
 
-          <button id="opcion4-btn" class="player-btn" onclick="switchPlayer('opcion4')">OPCIÍ“N 4</button>
+          <button id="opcion4-btn" class="player-btn" onclick="switchPlayer('opcion4')">OPCIÓN 4</button>
 
         </div>
         <div class="reproductor-video">
@@ -650,7 +650,7 @@
         return ep[key] || '';
       }
 
-      // Actualiza el botÍ³n Descargar con el enlace del reproductor activo
+      // Actualiza el botón Descargar con el enlace del reproductor activo
       function updateDownloadLink() {
         const a = document.getElementById('download-btn');
         const url = getUrlForOption(currentEpisode, currentOption);
