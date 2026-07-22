@@ -19,16 +19,14 @@
     .lang-toggle { display:flex; gap:8px; margin:12px 0 16px; }
     .lang-toggle button { padding:10px 14px; border-radius:8px; border:none; cursor:pointer; background:#2c2c2c; color:#ddd; }
     .lang-toggle button.active { background:#6c63ff; color:#fff; }
-    .download-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; }
-    .card { background: rgba(255,255,255,0.04); border-radius:10px; padding:12px; }
-    .card h4 { margin:0 0 8px 0; }
-    .actions { display:flex; gap:10px; align-items:center; }
-    .btn { display:inline-block; padding:8px 12px; border-radius:8px; text-decoration:none; }
-    .btn-download { background:#27ae60; color:#fff; }
-    .btn-copy { background:#111; color:#fff; }
-    .section { display:none; }
-    .section.active { display:block; }
-    @media (max-width:768px){ .download-grid { grid-template-columns: 1fr; } }
+    
+    
+    
+    
+    
+    
+    
+    @media (max-width:768px){  }
     /* Footer nuevo */
     .footer { margin-top: 28px; padding: 16px 0; background: rgba(255,255,255,0.04); border-top: 1px solid rgba(255,255,255,0.08); }
     .footer .footer-content { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -62,11 +60,7 @@
       if (!['lat','sub'].includes(lang)) { lang = 'lat'; }
       setActiveLanguage(lang);
     }
-    function copyHref(el){
-      const href = el.getAttribute('href');
-      navigator.clipboard.writeText(href).then(()=>{
-        el.textContent = 'Copiado';
-        setTimeout(()=>{ el.textContent = 'Copiar link'; }, 1500);
+    , 1500);
       });
     }
     document.addEventListener('DOMContentLoaded', initFromQuery);
@@ -81,7 +75,7 @@
   <nav class="navbar" id="navbar">
     <div class="navbar__inner">
       <a href="../../index.html" class="navbar__logo">
-        <img src="../../ico/logo.webp" alt="Logo">
+        <img src="../../../ico/logo.webp" alt="Logo">
         <span>Mundo Otaku Latino</span>
       </a>
       <div class="navbar__nav" id="navMenu">
@@ -225,12 +219,12 @@
           <div class="footer__brand">Mundo Otaku Latino</div>
           <p class="footer__desc">Tu plataforma favorita para ver anime en español latino. +35 series y películas en HD, totalmente gratis.</p>
           <div class="footer__socials" style="margin-top:var(--space-md);">
-            <a class="footer__social" href="https://t.me/Mundoootakulatino" target="_blank" rel="noopener" title="Telegram"><img src="../../ico/telegram.webp" alt="Telegram"></a>
-            <a class="footer__social" href="https://www.facebook.com/STUDIOOTAKU01" target="_blank" rel="noopener" title="Facebook"><img src="../../ico/facebook.webp" alt="Facebook"></a>
-            <a class="footer__social" href="https://www.tiktok.com/@studiootaku01" target="_blank" rel="noopener" title="TikTok"><img src="../../ico/TIKTOK.webp" alt="TikTok"></a>
-            <a class="footer__social" href="https://www.instagram.com/studiootaku01" target="_blank" rel="noopener" title="Instagram"><img src="../../ico/INSTAGRAM.webp" alt="Instagram"></a>
-            <a class="footer__social" href="https://www.youtube.com/@STUDIOOTAKU1" target="_blank" rel="noopener" title="YouTube"><img src="../../ico/youtube.webp" alt="YouTube"></a>
-            <a class="footer__social" href="https://github.com/studioanime977" target="_blank" rel="noopener" title="GitHub"><img src="../../ico/GUITHUP.webp" alt="GitHub"></a>
+            <a class="footer__social" href="https://t.me/Mundoootakulatino" target="_blank" rel="noopener" title="Telegram"><img src="../../../ico/telegram.webp" alt="Telegram"></a>
+            <a class="footer__social" href="https://www.facebook.com/STUDIOOTAKU01" target="_blank" rel="noopener" title="Facebook"><img src="../../../ico/facebook.webp" alt="Facebook"></a>
+            <a class="footer__social" href="https://www.tiktok.com/@studiootaku01" target="_blank" rel="noopener" title="TikTok"><img src="../../../ico/TIKTOK.webp" alt="TikTok"></a>
+            <a class="footer__social" href="https://www.instagram.com/studiootaku01" target="_blank" rel="noopener" title="Instagram"><img src="../../../ico/INSTAGRAM.webp" alt="Instagram"></a>
+            <a class="footer__social" href="https://www.youtube.com/@STUDIOOTAKU1" target="_blank" rel="noopener" title="YouTube"><img src="../../../ico/youtube.webp" alt="YouTube"></a>
+            <a class="footer__social" href="https://github.com/studioanime977" target="_blank" rel="noopener" title="GitHub"><img src="../../../ico/GUITHUP.webp" alt="GitHub"></a>
           </div>
         </div>
         <div>
