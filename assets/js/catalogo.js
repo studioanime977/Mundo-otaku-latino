@@ -102,9 +102,9 @@ function renderGrid(filteredData = data) {
   adContainers.forEach(id => {
     const container = document.getElementById(id);
     if (!container) return;
-    // In-Page Push via Monetag
+    // In-Page Push via Monetag (SDK oficial)
     try {
-      (function(s){s.dataset.zone='10450196';s.src='https://nap5k.com/tag.min.js'})
+      (function(s){s.dataset.zone='10450196';s.src='https://libtl.com/sdk.js'})
         (container.appendChild(document.createElement('script')));
     } catch(e) {}
   });

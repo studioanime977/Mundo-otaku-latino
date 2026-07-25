@@ -8,23 +8,18 @@
 
   const ENABLE_ADS = true;
 
-  // --- ZONAS MONETAG ---
+  // --- ZONAS MONETAG (TODAS DEL USUARIO) ---
   const ZONES = {
     inPagePush:    '10450196',  // In-Page Push (Joyful)
     vignette:      '10450191',  // Vignette Banner (Golden)
-    // pushNotifications: '10450175'  // Push Notifications — handled by sw.js
-    vignetteMulti: '10450174',  // Vignette Banner (Pungent MULTI)
-    inPageMulti:   '10450173',  // In-Page Push (Pungent MULTI)
     popunder:      '10450172',  // OnClick Popunder (Pungent MULTI)
-    extra:         '201113',    // Extra tag zone
+    inPageMulti:   '10450173',  // In-Page Push (Pungent MULTI)
+    vignetteMulti: '10450174',  // Vignette Banner (Pungent MULTI)
+    pushNotif:     '10450175',  // Push Notifications (Pungent MULTI)
   };
 
-  // --- SCRIPT URLs MONETAG ---
-  const SCRIPTS = {
-    tag:     'https://nap5k.com/tag.min.js',
-    vignette:'https://n6wxm.com/vignette.min.js',
-    extra:   'https://quge5.com/88/tag.min.js',
-  };
+  // --- SDK OFICIAL MONETAG ---
+  const MONETAG_SDK = 'https://libtl.com/sdk.js';
 
   // --- SEGURIDAD: OCULTAR ANUNCIOS A BOTS ---
   function isBot() {
@@ -39,26 +34,12 @@
     return !noAds.some(x => p.endsWith(x) || p.includes('/' + x));
   }
 
-  // --- INJECT A MONETAG SCRIPT ---
-  function injectScript(url, zone, attrs = {}) {
-    try {
-      const s = document.createElement('script');
-      s.dataset.zone = zone;
-      s.src = url;
-      if (attrs.async) s.async = true;
-      if (attrs.cfasync === false) s.setAttribute('data-cfasync', 'false');
-      (document.documentElement.appendChild.bind(document.documentElement))(s);
-    } catch (e) {
-      console.error('[Ads] Error injecting:', url, e);
-    }
-  }
-
-  // --- INJECT VIA MONETAG STANDARD PATTERN (for tag.min.js) ---
-  function injectTag(zone) {
+  // --- INJECT MONETAG ZONE ---
+  function injectZone(zone) {
     try {
       (function (s) {
         s.dataset.zone = zone;
-        s.src = SCRIPTS.tag;
+        s.src = MONETAG_SDK;
       })(
         [document.documentElement, document.body]
           .filter(Boolean)
@@ -66,24 +47,7 @@
           .appendChild(document.createElement('script'))
       );
     } catch (e) {
-      console.error('[Ads] Tag injection error zone', zone, e);
-    }
-  }
-
-  // --- INJECT VIA MONETAG VIGNETTE PATTERN ---
-  function injectVignette(zone) {
-    try {
-      (function (s) {
-        s.dataset.zone = zone;
-        s.src = SCRIPTS.vignette;
-      })(
-        [document.documentElement, document.body]
-          .filter(Boolean)
-          .pop()
-          .appendChild(document.createElement('script'))
-      );
-    } catch (e) {
-      console.error('[Ads] Vignette injection error zone', zone, e);
+      console.error('[Ads] Zone injection error:', zone, e);
     }
   }
 
@@ -96,25 +60,25 @@
 
     console.log('[Ads] Injecting Monetag zones...');
 
-    // 1. In-Page Push (Joyful) — always
-    injectTag(ZONES.inPagePush);
+    // 1. In-Page Push (Joyful)
+    injectZone(ZONES.inPagePush);
 
-    // 2. Vignette Banner (Golden) — always
-    injectVignette(ZONES.vignette);
+    // 2. Vignette Banner (Golden)
+    injectZone(ZONES.vignette);
 
-    // 3. In-Page Push MULTI (Pungent)
-    injectTag(ZONES.inPageMulti);
+    // 3. Popunder OnClick (Pungent MULTI)
+    injectZone(ZONES.popunder);
 
-    // 4. Vignette MULTI (Pungent)
-    injectVignette(ZONES.vignetteMulti);
+    // 4. In-Page Push MULTI (Pungent)
+    injectZone(ZONES.inPageMulti);
 
-    // 5. Popunder OnClick (Pungent)
-    injectTag(ZONES.popunder);
+    // 5. Vignette MULTI (Pungent)
+    injectZone(ZONES.vignetteMulti);
 
-    // 6. Extra tag
-    injectScript(SCRIPTS.extra, ZONES.extra, { async: true, cfasync: false });
+    // 6. Push Notifications (Pungent MULTI)
+    injectZone(ZONES.pushNotif);
 
-    console.log('[Ads] All 5 Monetag zones + extra injected ✓');
+    console.log('[Ads] All 6 Monetag zones injected ✓');
   }
 
   // --- MOBILE MENU FIX (kept from original) ---
