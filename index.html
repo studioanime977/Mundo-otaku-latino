@@ -3,11 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mundo Otaku Latino</title>
+  <meta name="theme-color" content="#110c21">
+  <title>Mundo Otaku Latino · Nueva web</title>
   <link rel="canonical" href="https://mundo-otaku-latino.web.app/">
-  <meta http-equiv="refresh" content="0; url=https://mundo-otaku-latino.web.app/">
+  <noscript><meta http-equiv="refresh" content="0; url=https://mundo-otaku-latino.web.app/"></noscript>
+  <style>
+    :root { color-scheme: dark; font: 1rem system-ui, sans-serif; background: #110c21; color: #fcf5ff; }
+    * { box-sizing: border-box; }
+    body {
+      display: grid; place-items: center; min-height: 100vh; min-height: 100svh;
+      margin: 0; padding: 1rem; background: radial-gradient(ellipse at 50% 38%, #442769, #110c21 66%);
+    }
+    main {
+      width: min(100%, 35rem); text-align: center; padding: clamp(1.8rem, 6vw, 3.25rem) 1.5rem;
+      background: #1a1128db; border: 1px solid #aa82e756; border-radius: 1.45rem;
+      box-shadow: 0 1.5rem 4rem #09041180;
+    }
+    .logo {
+      display: grid; place-items: center; position: relative; width: 5rem; height: 5rem;
+      margin: 0 auto 1.65rem; border-radius: 1.1rem; background: #36224f; color: #f3d5ff; font-weight: 800;
+    }
+    .logo img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+    .logo::after { content: ""; position: absolute; inset: -.38rem; border: 1px solid #df9dfb; border-radius: 1.45rem; pointer-events: none; opacity: .55; }
+    h1 { margin: 0; font-size: clamp(1.7rem, 6vw, 2.8rem); line-height: 1.08; letter-spacing: -.04em; }
+    p { margin: .85rem 0 1.55rem; color: #e0cde9; }
+    .line { width: min(100%, 13rem); height: .18rem; margin: 0 auto 1.4rem; overflow: hidden; border-radius: 1rem; background: #f2dbff24; }
+    .line::before { content: ""; display: block; height: 100%; background: linear-gradient(90deg, #b79cff, #ed9bda, #f6c897); transform-origin: left; }
+    a {
+      display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1rem; border-radius: 2rem;
+      background: #f0d5ff; color: #261634; text-decoration: none; font-weight: 700;
+    }
+    a:hover { background: #fff2ff; }
+    a:focus-visible { outline: 2px solid #fbe4ff; outline-offset: 4px; }
+    @media (prefers-reduced-motion: no-preference) {
+      main { animation: enter .52s ease-out both, exit .32s ease-in 2.08s forwards; }
+      .logo::after { animation: glow 1.35s ease-out .28s both; }
+      .line::before { animation: countdown 2.4s linear both; }
+    }
+    @keyframes enter { from { opacity: 0; transform: translateY(1.1rem) scale(.97); } to { opacity: 1; transform: none; } }
+    @keyframes exit { to { opacity: .15; transform: translateY(-.45rem); } }
+    @keyframes glow { 0% { opacity: .65; transform: scale(.95); } 60% { opacity: .15; transform: scale(1.2); } 100% { opacity: .55; transform: scale(1); } }
+    @keyframes countdown { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  </style>
 </head>
 <body>
-  <p>Mundo Otaku Latino se mudó. <a href="https://mundo-otaku-latino.web.app/">Ir a la nueva web</a>.</p>
+  <main>
+    <div class="logo" aria-hidden="true">MO<img src="https://mundo-otaku-latino.web.app/ico/logo.webp" alt="" width="80" height="80"></div>
+    <h1>Mundo Otaku Latino</h1>
+    <p>Nos mudamos. Abriendo la nueva web…</p>
+    <div class="line" aria-hidden="true"></div>
+    <a id="destination" href="https://mundo-otaku-latino.web.app/">Entrar ahora</a>
+  </main>
+  <script>
+    const destination = document.querySelector('#destination');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const timer = setTimeout(() => location.replace(destination.href), reducedMotion.matches ? 0 : 2400);
+    destination.addEventListener('click', () => clearTimeout(timer));
+  </script>
 </body>
 </html>
